@@ -17,3 +17,12 @@
 - Never automatically publish or deploy changes. Never force-push.
 - Leave implemented and verified changes in the working tree. Report changed files, verification results and release readiness. Read-only Git inspection is permitted.
 - Use a compact contextual form header on mobile, hide primary navigation while editing, and ensure all fields remain reachable without action-bar overlap.
+
+## Browser regression tests
+
+- Application has no package manifest or production build. Keep browser tooling test-only and outside the app runtime.
+- Browser scripts require `playwright-core` and stable Google Chrome. On this workstation, `playwright-core` 1.64.1 is installed at `/Users/arjangkhademi/Documents/Memora/Lebenslauf/node_modules`; the earlier “missing” error happened because `NODE_PATH` was unset. Use `NODE_PATH=/Users/arjangkhademi/Documents/Memora/Lebenslauf/node_modules` for each browser test command. Do not add a production dependency or app build step.
+- Start the static project server in the repo root: `python3 -m http.server 8097 --bind 127.0.0.1`.
+- In another terminal, run suites individually with the prefix above: `node tests/pallet-browser.cjs`, `node tests/pallet-workflow-browser.cjs`, `node tests/migration-browser.cjs`, `node tests/browser.cjs`, `node tests/form-browser.cjs`. `tests/updates-browser.cjs` creates its own temporary subdirectory server and isolated test copy; it does not need the port 8097 server.
+- Browser scripts launch `chromium` with `channel: 'chrome'`; install Google Chrome if Playwright reports that channel unavailable. Tests use disposable browser contexts and temporary site copies. Keep generated screenshots and business records out of Git.
+- Core tests remain `node --test tests/core.mjs` and need no browser dependency.

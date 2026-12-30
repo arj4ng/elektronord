@@ -4,7 +4,7 @@ export const statuses = Object.freeze(['ordered', 'received', 'inspecting', 'pro
 
 // Parse decimal EUR without floating-point rounding. Both comma and dot are accepted.
 export function parseCents(value) {
-  const text = digits(value).trim().replace(',', '.')
+  const text = digits(value).trim().replace(/[٫,]/g, '.')
   if (!/^\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('invalid-money')
   const [whole, fraction = ''] = text.split('.')
   const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'))

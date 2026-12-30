@@ -27,6 +27,8 @@ test('routes',()=>{
 test('pallet amounts use exact nonnegative cents', async()=>{
  const {parseCents,totalCost}=await import('../js/domain/pallets.js')
  assert.equal(parseCents('۱۲۳,۴۵'),12345)
+ assert.equal(parseCents('۰٫۰۰'),0)
+ assert.equal(parseCents('۱۲٫۳۴'),1234)
  assert.equal(parseCents('0'),0)
  for(const value of ['-1','1.234','1e3','', '9007199254740991']) assert.throws(()=>parseCents(value))
  assert.equal(totalCost({purchaseCents:100,transportCents:20,additionalCents:3}),123)
