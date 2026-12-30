@@ -1,0 +1,99 @@
+{
+  "dashboard": "Übersicht",
+  "pallets": "Paletten",
+  "inventory": "Lager",
+  "sales": "Verkäufe",
+  "expenses": "Ausgaben",
+  "settings": "Einstellungen",
+  "more": "Mehr",
+  "quick": "Schnellaktionen",
+  "actions": [
+    "Neue Palette",
+    "Neuer Artikel",
+    "Verkauf erfassen",
+    "Ausgabe erfassen"
+  ],
+  "finance": "Finanzübersicht",
+  "metrics": [
+    "Gesamtinvestition",
+    "Umsatz",
+    "Ausgaben",
+    "Saldo"
+  ],
+  "stock": "Lagerübersicht",
+  "counts": [
+    "Aktive Paletten",
+    "Artikel im Lager",
+    "Ungeprüfte Artikel",
+    "Verkaufte Artikel"
+  ],
+  "recent": "Letzte Aktivitäten",
+  "none": "Noch keine Aktivitäten",
+  "hint": "Hier erscheinen deine neuesten Einträge.",
+  "empty": {
+    "pallets": [
+      "Noch keine Paletten",
+      "Hier findest du künftig deine Paletten mit Lieferanten, Einkaufskosten und zugehörigen Artikeln."
+    ],
+    "inventory": [
+      "Noch keine Artikel",
+      "Hier kannst du künftig Zustand, Prüfstatus und Lagerort deiner Artikel verfolgen."
+    ],
+    "sales": [
+      "Noch keine Verkäufe",
+      "Hier siehst du künftig Verkäufe, Gebühren, Zahlungen und Retouren."
+    ],
+    "expenses": [
+      "Noch keine Ausgaben",
+      "Hier findest du künftig deine Ausgaben nach Kategorie und die zugehörigen Belege."
+    ]
+  },
+  "language": "Sprache",
+  "appearance": "Darstellung",
+  "light": "Hell",
+  "dark": "Dunkel",
+  "system": "System",
+  "about": "App-Informationen",
+  "version": "Version",
+  "local": "Lokaler Speicher",
+  "notice": "Deine Daten werden nur in diesem Browser auf diesem Gerät gespeichert. Sie werden nicht automatisch mit anderen Geräten synchronisiert.",
+  "error": "Speicher nicht verfügbar. Prüfe die Browsereinstellungen und lade die Seite neu.",
+  "close": "Schließen",
+  "backup": "Datensicherung",
+  "export": "Backup exportieren",
+  "importFile": "Backup auswählen",
+  "restore": "Daten ersetzen",
+  "cancel": "Abbrechen",
+  "preview": "Backup-Vorschau",
+  "last": "Letzter Export",
+  "never": "Noch nie",
+  "records": "Geschäftseinträge",
+  "usage": "Geschätzter Speicher",
+  "unknown": "Nicht verfügbar",
+  "reminder": "Backup-Erinnerung",
+  "daily": "Täglich",
+  "three": "Alle 3 Tage",
+  "weekly": "Wöchentlich",
+  "disabled": "Aus",
+  "due": "Bitte sichere deine Geschäftsdaten extern.",
+  "privacy": "Geschäftsdaten bleiben lokal auf diesem Gerät und werden nicht zu GitHub hochgeladen. Geräte haben getrennte Datenbanken. Browserdaten löschen kann Daten dauerhaft entfernen. Sichere regelmäßig extern. Backup-Dateien können vertrauliche Daten enthalten.",
+  "saveWarning": "Ein Export garantiert keine sichere externe Speicherung.",
+  "exported": "Backup erstellt. Speichere es an einem sicheren externen Ort.",
+  "restored": "Backup wiederhergestellt.",
+  "backupError": "Datensicherung fehlgeschlagen. Datei, Speicherplatz und Browser-Speicher prüfen.",
+  "invalid": "Ungültiges oder nicht unterstütztes Backup.",
+  "confirm": "Alle vorhandenen Daten durch dieses Backup ersetzen?",
+  "persist": "Dauerhaften Speicher anfragen",
+  "persistYes": "Dauerhafter Speicher wurde gewährt. Ein Verlust bleibt möglich.",
+  "persistNo": "Dauerhafter Speicher nicht verfügbar oder abgelehnt.",
+  "update": "Eine neue Version ist bereit.",
+  "reload": "Jetzt aktualisieren",
+  "install": "App installieren",
+  "ios": "iPhone: In Safari „Teilen“ und „Zum Home-Bildschirm“ wählen.",
+  "offline": "Offline",
+  "elapsed": "Seit Export",
+  "days": "Tage",
+  "schema": "Datenbankversion",
+  "date": "Exportdatum",
+  "installHelp": "Installation"
+}

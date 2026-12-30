@@ -1,0 +1,26 @@
+ElektroNord-Backup-*.json
+*.backup.json
+.DS_Store
+
+# Local secrets, records, exports, and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.backup
+*.bak
+*Backup*.json
+*backup*.json
+node_modules/
+tests/screenshots/
+coverage/
+dist/
+*.log
+*.tmp
