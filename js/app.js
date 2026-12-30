@@ -12,6 +12,7 @@ import {startUpdates} from './core/updates.js'
 const app=document.querySelector('#app')
 const dialog=document.querySelector('dialog')
 const copy=await dictionaries()
+let manualUpdateCheck=async()=> 'failed'
 let lang=preference('language',locales,'de')
 let theme=preference('theme',themes,'system')
 let storageError=false
@@ -116,6 +117,7 @@ function jsonSafe(value){
 }
 async function handleAction(action){
   const t=state.t
+  if(action==='check-updates'){const status=await manualUpdateCheck();message(t[status==='available'?'updateAvailable':status==='none'?'updateNone':status==='busy'?'updateBusy':'updateFailed']);return}
   try{return await critical(async()=>{
     if(action==='install'){await installPrompt?.prompt();installPrompt=null;refreshSettings();return}
     if(action==='persist'){message(await navigator.storage?.persist?.()?t.persistYes:t.persistNo);return}
@@ -148,4 +150,4 @@ document.addEventListener('change',async event=>{
 })
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(current()==='settings')refreshSettings()})
 window.addEventListener('online',()=>{if(!hasUnsaved())render()});window.addEventListener('offline',()=>{if(!hasUnsaved())render()})
-startUpdates(()=>{const notice=document.createElement('div');notice.className='update-toast';notice.setAttribute('role','status');notice.textContent=state.t.updated;document.body.append(notice);setTimeout(()=>notice.remove(),5000)})
+manualUpdateCheck=startUpdates(()=>{const notice=document.createElement('div');notice.className='update-toast';notice.setAttribute('role','status');notice.textContent=state.t.updated;document.body.append(notice);setTimeout(()=>notice.remove(),5000)})

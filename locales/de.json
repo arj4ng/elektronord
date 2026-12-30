@@ -116,6 +116,10 @@
     "quantity": "Erwartete Artikelzahl",
     "photo": "Foto",
     "removePhoto": "Foto entfernen",
+    "addPhoto": "Foto hinzufügen",
+    "replacePhoto": "Foto ersetzen",
+    "choosePhoto": "Foto auswählen",
+    "photoHint": "Kamera oder Galerie öffnen",
     "notes": "Notizen",
     "status": "Status",
     "statuses": [
@@ -170,5 +174,10 @@
     "number": "Palettennummer"
   },
   "preferenceRecoveryError": "Einstellungen konnten nicht vollständig zurückgesetzt werden. Prüfe Sprache, Darstellung und Backup-Erinnerung in den Einstellungen.",
-  "updated": "Anwendung wurde aktualisiert."
+  "updated": "Anwendung wurde aktualisiert.",
+  "checkUpdates": "Nach Updates suchen",
+  "updateAvailable": "Update verfügbar. Installation erfolgt automatisch, sobald es sicher ist.",
+  "updateNone": "Keine Updates verfügbar.",
+  "updateFailed": "Update-Suche fehlgeschlagen. Verbindung prüfen und erneut versuchen.",
+  "updateBusy": "Update-Suche gerade nicht möglich. Vorgang abschließen und erneut versuchen."
 }

@@ -1,8 +1,8 @@
 import {onSafetyChange,prepareUpdate,releaseUpdate,isBusy} from './critical.js'
 
-const INTERVAL=30*60*1000, MIN_CHECK=60*1000
+ const INTERVAL=30*60*1000, MIN_CHECK=60*1000
 export function startUpdates(onUpdated){
- if(!('serviceWorker' in navigator))return
+ if(!('serviceWorker' in navigator))return async()=>false
  let registration,checking=false,lastCheck=0,reloading=false,hadController=Boolean(navigator.serviceWorker.controller),pendingReload=false,activationRetry
  const toastKey='en.update.notice'
  try{if(sessionStorage.getItem(toastKey)){sessionStorage.removeItem(toastKey);onUpdated()}}catch{}
@@ -22,8 +22,10 @@ export function startUpdates(onUpdated){
     registration.addEventListener('updatefound',watch);watch()
    }
    if(navigator.onLine)await registration.update()
-  }catch{}finally{checking=false;attemptActivation()}
+   return true
+  }catch{return false}finally{checking=false;attemptActivation()}
  }
+ async function manualCheck(){if(isBusy()||document.visibilityState!=='visible')return 'busy';if(!navigator.onLine)return 'failed';const ok=await check(true);return !ok?'failed':registration?.waiting||registration?.installing?'available':'none'}
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type==='PREPARE_UPDATE'){
    const port=event.ports[0];if(port)port.postMessage({ready:prepareUpdate()})
@@ -39,4 +41,5 @@ export function startUpdates(onUpdated){
  window.addEventListener('online',()=>check(true))
  window.addEventListener('focus',attemptActivation)
  setInterval(()=>{if(document.visibilityState==='visible')check()},INTERVAL)
+ return manualCheck
 }
