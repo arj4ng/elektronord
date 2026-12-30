@@ -8,12 +8,10 @@ Branding, responsive shell, navigation, empty states, themes, German/Persian, RT
 
 Static project-site paths, service worker, installation guidance, storage estimates and persistence request, versioned database export and atomic restore, backup reminders and privacy guidance. Chrome verified subdirectory loading, service-worker control, offline reload, isolated database round-trip, invalid and unsupported backups, transaction rollback and preservation after failure. Four Node tests pass. Complete UI export/import, update, responsive, cross-browser and physical-device verification before calling this phase complete. Backup v2 now includes relevant localStorage preferences; cross-storage interruption remains a limitation. See README for current limitations.
 
-## Planned only
+## Future phases only
 
-Every business phase must implement and test backup and restore for each new entity and attachment immediately, with stable UUIDs, timestamps, revisions and deletion tracking where required.
+Every future business phase must implement and test backup and restore for each new entity and attachment immediately, with stable UUIDs, timestamps, revisions and deletion tracking where required.
 
-3. Product inventory.
-4. Sales and expenses.
 5. Financial intelligence, after requirements confirmation.
 6. Product handling tools and photographs, with binary backup support.
 7. Accounting exports and integrity validation; manual merge design and conflict handling.
@@ -51,3 +49,11 @@ Corrected inventory empty-result nesting and form navigation, field grouping, ac
 ## 3.2 · Shared UI foundation — focused completion verified
 
 Desktop header alignment, shared quantity stepper and photo compression, common price parsing, product detail panels and mobile detail wrapping remain preserved. Focused fixes aligned picker formats, processing feedback, selection/replacement/removal behavior, accessible names and touch sizes; product archive now confirms before changing state. All suites pass. Review covered modified picker, stepper, dialog and form controls for names, keyboard access, focus, touch size, disabled state and RTL. No blocking findings remain. Physical Android, iOS/WebKit and additional-browser verification remain manual release follow-up. No Phase 4 work started.
+
+## 4 · Sales and expense management — implemented, Chrome verified
+
+Schema 4 adds sales and expenses with integer-cent amounts, stable IDs, timestamps, unique sale references and validated backup format v4. Legacy backup v1–v3 restore stays supported. Sale create/edit and inventory reconciliation run in one IndexedDB transaction with in-transaction stock reads. Backup validation cross-checks each product sold counter against active sale line quantities. Zero stock remains in inventory history. Cancellation restores once and keeps records; payment status does not mutate stock. Product and pallet deletion is blocked when historical sales or expenses reference them. Receipt photographs use existing compressed local image infrastructure and are included in backup/restore.
+
+Sales overview totals active sale totals after discounts and including customer-paid shipping. Received and outstanding payments use paid and unpaid statuses. Pallet revenue adds item-line amounts before order-level discount/shipping; those adjustments remain sale-level and are not assigned to pallets. Pallet purchase and transport fields remain existing costs; associated expense records are separate and do not double count them. Expenses work with or without pallet and sale associations. Dashboard reports available stock, recorded sales revenue, paid and outstanding amounts, and active expense totals. No profitability, tax or VAT value is claimed.
+
+Shared pallet and inventory collection, detail, form, dialog, currency and quantity components remain the UI basis. German and Persian screens use RTL and locale files. `tests/finance-browser.cjs` covers create, partial quantities, multi-line records, oversell rejection, edit reconciliation, cancellation, receipt round-trip and historical product delete guard. Chrome screenshot states were captured outside the app tree in `/tmp/elektronord-phase4-shots` and visually reviewed. Selected states: sales overview, multi-item sale form, expense detail and Persian desktop overview. Final Chrome verification: six core tests pass. Pallet CRUD/workflow, v1/v2 migration, general responsive flows, forms, update safety, product CRUD/photos, shared UI, inventory layout and finance transaction suites all pass. Update-safety suite covers unsaved sales and expenses plus receipt-image processing. Screenshots in `/tmp/elektronord-phase4-shots` include empty/populated lists, multi-product sale form, sale and expense details, filters, pallet and product detail integration, and Persian RTL dark desktop/mobile states. Physical devices, iOS/WebKit and non-Chrome browsers remain unverified.

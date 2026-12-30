@@ -26,7 +26,7 @@ const assert=require('node:assert/strict')
    return{row:rows.at(-1),version:backup.version,valid,palletId:pallet.id,blocked,sku:another.sku,originalSku:before.stores.products[0].sku}
   })
   assert.equal(result.row.barcode,'001234567890');assert.equal(result.row.priceCents,1234)
-  assert.match(result.row.sku,/^PROD-\d{4,}$/);assert.equal(result.version,3);assert(result.valid)
+  assert.match(result.row.sku,/^PROD-\d{4,}$/);assert.equal(result.version,4);assert(result.valid)
   assert(result.blocked);assert.notEqual(result.sku,result.originalSku)
   await page.goto('http://127.0.0.1:8097/#inventory/new?pallet='+result.palletId)
   assert.equal(await page.locator('#product-form').getAttribute('data-pallet'),result.palletId)

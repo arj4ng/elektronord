@@ -9,6 +9,7 @@ import {palletView,initPalletEvents,hasUnsaved,clearUnsaved} from './views/palle
 import {critical,beginCritical} from './core/critical.js'
 import {startUpdates} from './core/updates.js'
 import {inventoryView,initInventoryEvents,inventoryUnsaved,clearInventoryUnsaved} from './views/inventory.js'
+import {financeView,initFinanceEvents,financeUnsaved,clearFinanceUnsaved} from './views/finance.js'
 
 initQuantitySteppers()
 const app=document.querySelector('#app')
@@ -19,15 +20,16 @@ let lang=preference('language',locales,'de')
 let theme=preference('theme',themes,'system')
 let storageError=false
 let state, storage, backupPreview, installPrompt
-let pallets=[],products=[]
-async function refreshPallets(){if(storage){pallets=await storage.all('pallets');products=await storage.all('products');if(hasUnsaved()||inventoryUnsaved()){state.pallets=pallets;state.products=products;return}render()}}
+let pallets=[],products=[],sales=[],expenses=[]
+async function refreshPallets(){if(storage){pallets=await storage.all('pallets');products=await storage.all('products');sales=await storage.all('sales');expenses=await storage.all('expenses');if(hasUnsaved()||inventoryUnsaved()||financeUnsaved()){state.pallets=pallets;state.products=products;state.sales=sales;state.expenses=expenses;return}render()}}
 initPalletEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
 initInventoryEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
+initFinanceEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
 const brand=`<div class="brand" dir="ltr"><img width="34" height="34" src="assets/branding/mark.svg" alt="">ElektroNord</div>`
 function render(){
   const page=current(),t=copy[lang],fmt=formatting(locales[lang])
-  const formPage=(page==='pallets' && (location.hash==='#pallets/new'||/\/edit$/.test(location.hash)))||(page==='inventory'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))
-  state={page,t,fmt,lang,theme,pallets,products}
+  const formPage=(page==='pallets' && (location.hash==='#pallets/new'||/\/edit$/.test(location.hash)))||(page==='inventory'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))||(page==='sales'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))||(page==='expenses'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))
+  state={page,t,fmt,lang,theme,pallets,products,sales,expenses}
   const root=document.documentElement
   root.lang=locales[lang]
   root.dir=lang==='fa'?'rtl':'ltr'
@@ -42,7 +44,7 @@ function render(){
   <div class="title"><h1 tabindex="-1">${t[page]}</h1>${page==='dashboard'?`<div class="date">${icon('calendar-days')}${fmt.date(new Date())}</div>`:''}</div></header>
   ${!navigator.onLine?`<p role="status">${t.offline}</p>`:''}
   ${storageError||failed?`<p role="alert">${t.error}</p>`:''}
-  ${page==='pallets'?palletView(state,pallets,location.hash):page==='inventory'?inventoryView(state,products,pallets,location.hash):(page==='dashboard'?dashboard:page==='settings'?settings:empty)(state)}</main>`
+  ${page==='pallets'?palletView(state,pallets,location.hash):page==='inventory'?inventoryView(state,products,pallets,location.hash):['sales','expenses'].includes(page)?financeView(state,sales,expenses,products,pallets,location.hash,storage):(page==='dashboard'?dashboard:page==='settings'?settings:empty)({...state,sales,expenses})}</main>`
   if(page==='settings') refreshSettings()
 }
 function show(key){
@@ -63,8 +65,8 @@ document.addEventListener('click',event=>{
   const modal=dialog.open
   if(modal) dialog.close()
   if(!language&&!appearance) return
-  if((hasUnsaved()||inventoryUnsaved()) && !confirm(state.t.pallet.discard))return
-  if(hasUnsaved())clearUnsaved();if(inventoryUnsaved())clearInventoryUnsaved()
+  if((hasUnsaved()||inventoryUnsaved()||financeUnsaved()) && !confirm(state.t.pallet.discard))return
+  if(hasUnsaved())clearUnsaved();if(inventoryUnsaved())clearInventoryUnsaved();if(financeUnsaved())clearFinanceUnsaved()
   if(language){lang=language;save('language',lang)}
   if(appearance){theme=appearance;save('theme',theme)}
   render()
@@ -74,7 +76,7 @@ document.addEventListener('click',event=>{
 let previousHash=location.hash
 window.addEventListener('hashchange',()=>{
   if(location.hash===previousHash)return
-  if(hasUnsaved()||inventoryUnsaved()){if(!confirm(state.t.pallet.discard)){location.hash=previousHash;return}if(hasUnsaved())clearUnsaved();if(inventoryUnsaved())clearInventoryUnsaved()}
+  if(hasUnsaved()||inventoryUnsaved()||financeUnsaved()){if(!confirm(state.t.pallet.discard)){location.hash=previousHash;return}if(hasUnsaved())clearUnsaved();if(inventoryUnsaved())clearInventoryUnsaved();if(financeUnsaved())clearFinanceUnsaved()}
   previousHash=location.hash
   dialog.close()
   render()
@@ -152,5 +154,5 @@ document.addEventListener('change',async event=>{
   }
 })
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(current()==='settings')refreshSettings()})
-window.addEventListener('online',()=>{if(!hasUnsaved()&&!inventoryUnsaved())render()});window.addEventListener('offline',()=>{if(!hasUnsaved()&&!inventoryUnsaved())render()})
+window.addEventListener('online',()=>{if(!hasUnsaved()&&!inventoryUnsaved()&&!financeUnsaved())render()});window.addEventListener('offline',()=>{if(!hasUnsaved()&&!inventoryUnsaved()&&!financeUnsaved())render()})
 manualUpdateCheck=startUpdates(()=>{const notice=document.createElement('div');notice.className='update-toast';notice.setAttribute('role','status');notice.textContent=state.t.updated;document.body.append(notice);setTimeout(()=>notice.remove(),5000)})

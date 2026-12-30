@@ -48,3 +48,15 @@ Inventory provides product creation and editing, archive/restore/delete, active 
 Phase 3.1 inventory UI corrections remain in progress. The test-only `tests/inventory-layout-browser.cjs` checks empty-result width, form structure, action sizing and overflow. Full visual and release verification remains outstanding; see ROADMAP.md.
 
 Shared UI patterns and developer guidance are documented in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Browser-only checks include `tests/shared-ui-browser.cjs` and `tests/product-photo-browser.cjs`, using the test-only Playwright setup in AGENTS.md.
+
+## Phase 4 · Sales and expenses
+
+Schema 4 adds local `sales` and `expenses` stores. Sales keep stable IDs, unique `SALE-` references, historical product name/SKU snapshots, integer-cent line prices, discounts, customer-paid shipping, channel, payment status, notes, timestamps and retained cancellation metadata. Sale and stock changes share one IndexedDB read/write transaction. Available stock is `products.quantity`; `soldQuantity` records units in active, non-cancelled sales. Manual inventory quantity edits set available on-hand stock; they do not rewrite sale history. Editing a sale reconciles old and new quantities in that transaction. Cancellation restores quantities once and retains the sale. Payment status never moves stock; refunded status alone does not mean returned goods.
+
+Sales overview revenue sums active sale totals after order discounts and with customer-paid shipping. Received payments sum active sales marked paid; outstanding payments sum active unpaid sales. Refunded and cancelled sales are excluded from received/outstanding. Pallet revenue sums item-line amounts for that pallet before order-level discount and shipping. Those order-level adjustments stay on the sale and are not allocated to pallets. No profitability value is shown.
+
+Expenses are separate records. Existing pallet purchase, transport and additional-cost fields remain in pallet cost totals and do not create expense records. Additional expenses may link to a pallet, sale, both or neither. Expense totals sum active expense records only. Receipt images use the existing local compression picker and travel in backups.
+
+Backup format v4 includes sales, expenses and receipt images. Restore accepts supported v1, v2 and v3 backups as well as v4 and replaces all IndexedDB stores in one transaction. v1–v3 restores start with empty sales and expense stores. Validation checks financial record shapes, monetary values, references and sold-quantity consistency before restore. Browser storage eviction can still remove all local data; keep regular external backups.
+
+Verification: six core tests and the Chrome browser regression suites are documented in AGENTS.md. Actual iOS/WebKit and physical-device behavior remain unverified. Phase 4 verification details and screenshots are listed in ROADMAP.md.

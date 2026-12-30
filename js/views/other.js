@@ -14,6 +14,6 @@ export function settings(state){
   <div class="backup-actions"><button data-action="export">${t.export}</button><label>${t.importFile}<input id="backup-file" type="file" accept="application/json,.json" hidden></label><button data-action="persist">${t.persist}</button></div>
   <div id="backup-preview" class="backup-preview" hidden><h3>${t.preview}</h3><p id="preview-details"></p><div class="backup-actions"><button data-action="restore">${t.restore}</button><button data-action="cancel">${t.cancel}</button></div></div><p id="backup-message" class="backup-message" role="status"></p></section>
   <section class="card" id="installation" hidden><h2>${t.installHelp}</h2><p id="ios-help" hidden>${t.ios}</p><div class="backup-actions"><button data-action="install" hidden>${t.install}</button></div></section>
-  <section class="card"><h2>${t.about}</h2><bdi dir="ltr">ElektroNord Manager</bdi> · ${t.version} <bdi dir="ltr">0.3.2</bdi><div class="backup-actions"><button data-action="check-updates">${t.checkUpdates}</button></div><p id="backup-message" class="backup-message" role="status"></p>
+  <section class="card"><h2>${t.about}</h2><bdi dir="ltr">ElektroNord Manager</bdi> · ${t.version} <bdi dir="ltr">0.4.8</bdi><div class="backup-actions"><button data-action="check-updates">${t.checkUpdates}</button></div><p id="backup-message" class="backup-message" role="status"></p>
   <h3>${t.local}</h3><p>${t.notice}</p></section></div>`
 }

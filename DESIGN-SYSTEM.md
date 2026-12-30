@@ -13,3 +13,8 @@ Use existing patterns before adding module-specific styling. Keep German and Per
 - Colors, typography, touch size and motion: custom properties in `css/base.css`. Reuse tokens before introducing new ones.
 
 Inspect rendered, representative mobile and desktop states in both directions and themes. Automated tests do not establish visual quality. Keep screenshots and test records outside production assets and the user's data.
+
+## Sales and expenses
+
+Finance collections reuse the pallet overview, summary, toolbar, tabs, cards, empty state and filter-dialog patterns. Registration reuses `.pallet-form`, form sections, progressive details, currency fields, shared quantity stepper and normal-flow actions. Expense receipt photos use `.photo-picker`, `.photo-empty` and shared compression. Keep sales and expenses inside these patterns; preserve short mobile headers, RTL flow and localized labels.
+Date range inputs in collection filters reuse the same 44px field height, borders, background and focus tokens as shared form controls.

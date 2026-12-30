@@ -1,19 +1,10 @@
 import {icon} from '../components/ui.js'
 import {totalCost} from '../domain/pallets.js'
-const paths=['pallets','inventory','sales','expenses']
-const actions=['plus','package-plus','shopping-cart','receipt-text']
-const finance=['wallet','arrow-up-right','arrow-down-left','scale']
-const counts=['layers','package','clipboard-list','circle-check']
-export function dashboard({t,fmt,pallets=[]}){
-  const active=pallets.filter(p=>!p.archivedAt), total=active.reduce((n,p)=>n+totalCost(p),0)
-  return `<section><h2>${t.quick}</h2><div class="grid actions">
-    ${paths.map((path,i)=>`<a class="card" href="#${i===0?'pallets/new':path}">${icon(actions[i])}${t.actions[i]}</a>`).join('')}
-  </div></section>
-  <section><h2>${t.finance}</h2><div class="grid metrics">
-    ${finance.map((name,i)=>`<div class="card metric color${i}"><div class="label">${icon(name,'tile')}${t.metrics[i]}</div>
-      <strong><bdi>${i===0?fmt.money(total):t.pallet.unavailable}</bdi></strong><div class="baseline"></div></div>`).join('')}
-  </div></section>
-  <div class="split"><section><h2>${t.stock}</h2><div class="card rows">
-    ${counts.map((name,i)=>`<a href="#${paths[[0,1,1,2][i]]}">${icon(name,'tile color'+[0,3,2,1][i])}${t.counts[i]}<strong>${i===0?fmt.number(active.length):t.pallet.unavailable}</strong>${icon('chevron-right','forward')}</a>`).join('')}
-  </div></section><section><h2>${t.recent}</h2><div class="card empty">${icon('history')}<h3>${t.none}</h3><p>${t.hint}</p></div></section></div>`
+const paths=['pallets','inventory','sales','expenses'],actions=['plus','package-plus','shopping-cart','receipt-text']
+export function dashboard({t,fmt,pallets=[],products=[],sales=[],expenses=[]}){
+ const activeSales=sales.filter(x=>!x.cancelledAt),activeExpenses=expenses.filter(x=>!x.cancelledAt),activeProducts=products.filter(x=>!x.archivedAt),revenue=activeSales.reduce((n,x)=>n+x.totalCents,0),received=activeSales.filter(x=>x.paymentStatus==='paid').reduce((n,x)=>n+x.totalCents,0),outstanding=activeSales.filter(x=>x.paymentStatus==='unpaid').reduce((n,x)=>n+x.totalCents,0),expenseTotal=activeExpenses.reduce((n,x)=>n+x.amountCents,0),stock=activeProducts.reduce((n,x)=>n+x.quantity,0)
+ const values=[fmt.number(stock),fmt.money(revenue),fmt.money(received),fmt.money(outstanding),fmt.money(expenseTotal)]
+ const labels=t.dashboardMetrics
+ const recent=[...activeSales.map(x=>({date:x.date,title:x.reference,amount:x.totalCents,href:'#sales/'+x.id})),...activeExpenses.map(x=>({date:x.date,title:x.title,amount:x.amountCents,href:'#expenses/'+x.id}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4)
+ return `<section><h2>${t.quick}</h2><div class="grid actions">${paths.map((path,i)=>`<a class="card" href="#${i===0?'pallets/new':i===1?'inventory/new':path}">${icon(actions[i])}${t.actions[i]}</a>`).join('')}</div></section><section><h2>${t.finance}</h2><div class="grid metrics">${labels.map((label,i)=>`<div class="card metric color${i%4}"><div class="label">${icon(['package','arrow-up-right','circle-check','arrow-down-left','receipt-text'][i],'tile')}${label}</div><strong><bdi>${values[i]}</bdi></strong><div class="baseline"></div></div>`).join('')}</div></section><div class="split"><section><h2>${t.stock}</h2><div class="card rows">${[[t.counts[0],pallets.filter(x=>!x.archivedAt).length,'#pallets'],[t.counts[1],stock,'#inventory'],[t.sale.count,activeSales.length,'#sales'],[t.expense.count,activeExpenses.length,'#expenses']].map(([label,count,href])=>`<a href="${href}">${label}<strong>${fmt.number(count)}</strong>${icon('chevron-right','forward')}</a>`).join('')}</div></section><section><h2>${t.recent}</h2><div class="card rows">${recent.length?recent.map(x=>`<a href="${x.href}"><span>${x.title}</span><strong>${fmt.money(x.amount)}</strong></a>`).join(''):`<div class="empty">${icon('history')}<h3>${t.none}</h3><p>${t.hint}</p></div>`}</div></section></div>`
 }
