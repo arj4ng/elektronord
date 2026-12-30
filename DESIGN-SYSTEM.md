@@ -18,3 +18,10 @@ Inspect rendered, representative mobile and desktop states in both directions an
 
 Finance collections reuse the pallet overview, summary, toolbar, tabs, cards, empty state and filter-dialog patterns. Registration reuses `.pallet-form`, form sections, progressive details, currency fields, shared quantity stepper and normal-flow actions. Expense receipt photos use `.photo-picker`, `.photo-empty` and shared compression. Keep sales and expenses inside these patterns; preserve short mobile headers, RTL flow and localized labels.
 Date range inputs in collection filters reuse the same 44px field height, borders, background and focus tokens as shared form controls.
+
+
+### Phase 4.1 · Mobile navigation and unified expenses
+
+Mobile navigation uses one floating surface with five fully labeled destinations with selection shown by brand-blue icon and label. Settings opens from the mobile header. Desktop keeps the full labeled rail. Four-metric summaries use a 2×2 grid until the desktop breakpoint, then four columns. Expenses combine manually entered records with read-only pallet purchase, transport and additional-cost rows; opening a pallet cost links back to its source pallet editor. Archived pallet costs remain visible. Date and pallet filters scope all four summary values. Summary separates purchase, transport and other expenses while total includes each source once.
+
+- New operational modules must reuse approved Paletten/Lager shared collection, detail and form layouts and `collectionEmpty` for empty, filtered and archived states. Verify rendered mobile and desktop layouts in both languages.

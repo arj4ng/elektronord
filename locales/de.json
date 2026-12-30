@@ -334,7 +334,9 @@
     "paypal": "PayPal",
     "marketplace": "Marktplatzzahlung",
     "card": "Karte",
-    "otherOption": "Sonstiges"
+    "otherOption": "Sonstiges",
+    "emptyActive": "Noch keine Verkäufe erfasst.",
+    "emptyCancelled": "Keine stornierten Einträge."
   },
   "expense": {
     "title": "Ausgaben",
@@ -365,7 +367,7 @@
     "notes": "Notizen",
     "save": "Speichern",
     "cancel": "Abbrechen",
-    "total": "Aktive Ausgaben",
+    "total": "Gesamtausgaben",
     "count": "Anzahl Ausgaben",
     "month": "Diesen Monat",
     "search": "Ausgaben suchen",
@@ -386,13 +388,31 @@
     "processing": "Foto wird verarbeitet …",
     "photoError": "Foto konnte nicht verarbeitet werden.",
     "remove": "Entfernen",
-    "associated": "Zugeordnete Zusatzkosten"
+    "associated": "Zugeordnete Zusatzkosten",
+    "derived": "Palettenkosten",
+    "palletPurchase": "Paletteneinkauf",
+    "palletAdditional": "Zusätzliche Palettenkosten",
+    "palletTransport": "Palettentransport",
+    "otherExpenses": "Weitere Ausgaben",
+    "manual": "Weitere Ausgabe",
+    "editPallet": "Palette bearbeiten",
+    "openPallet": "Palette öffnen",
+    "emptyActive": "Noch keine Ausgaben erfasst.",
+    "emptyCancelled": "Keine stornierten Einträge."
   },
   "dashboardMetrics": [
     "Verfügbarer Bestand",
     "Erfasster Umsatz",
     "Erhaltene Zahlungen",
     "Offene Zahlungen",
-    "Erfasste Ausgaben"
-  ]
+    "Gesamtausgaben"
+  ],
+  "nav": {
+    "dashboard": "Start",
+    "pallets": "Paletten",
+    "inventory": "Lager",
+    "sales": "Verkauf",
+    "expenses": "Kosten",
+    "settings": "Setup"
+  }
 }

@@ -36,3 +36,5 @@
 - Follow [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Reuse shared components before creating new ones; improve shared patterns globally where appropriate.
 - Avoid duplicated module-specific styling. Preserve localization, responsive behavior and consistent interactions. Inspect actual rendered UI before declaring completion.
 - Phase 4 regression: run `NODE_PATH=/Users/arjangkhademi/Documents/Memora/Lebenslauf/node_modules node tests/finance-browser.cjs` with the 8097 server. It uses disposable browser data and covers sale stock transactions, oversell rejection, edit reconciliation, exactly-once cancellation, expense receipt backup and deletion guards. `tests/finance-visual.cjs` captures disposable UI states under `/tmp/elektronord-phase4-shots` for visual review. Bump `sw.js` cache ID and update its full asset list when shell assets change.
+
+- New operational modules must reuse approved Paletten/Lager shared collection, detail and form layouts and `collectionEmpty` for empty, filtered and archived states. Verify rendered mobile and desktop layouts in both languages.

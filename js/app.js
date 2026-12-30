@@ -35,12 +35,11 @@ function render(){
   root.dir=lang==='fa'?'rtl':'ltr'
   root.dataset.theme=theme
   document.title=t[page]+' · ElektroNord Manager'
-  app.innerHTML=`<aside class="${formPage?'form-shell':''}">${brand}<nav>${Object.keys(routes).map(k=>link(t,k,page)).join('')}
-  <button data-open="more" class="${['expenses','settings'].includes(page)?'selected':''}">${icon('ellipsis')}${t.more}</button></nav>
+  app.innerHTML=`<aside class="${formPage?'form-shell':''}">${brand}<nav class="primary-nav">${Object.keys(routes).map(k=>link(t,k,page)).join('')}</nav>
   <div class="status">${icon('database')}${t.local}${storageError?'':'<span></span>'}</div></aside>
   <main class="${formPage?'form-shell':''}"><header>${brand}<div class="tools">
   <button data-open="language" aria-label="${t.language}" aria-haspopup="dialog">${icon('globe')}<bdi dir="ltr">${lang.toUpperCase()}</bdi>${icon('chevron-down')}</button>
-  <button data-open="appearance" aria-label="${t.appearance}" aria-haspopup="dialog">${icon(themes[theme])}</button></div>
+  <button data-open="appearance" aria-label="${t.appearance}" aria-haspopup="dialog">${icon(themes[theme])}</button><a class="header-settings" href="#settings" aria-label="${t.settings}" ${page==='settings'?'aria-current="page"':''}>${icon('settings')}</a></div>
   <div class="title"><h1 tabindex="-1">${t[page]}</h1>${page==='dashboard'?`<div class="date">${icon('calendar-days')}${fmt.date(new Date())}</div>`:''}</div></header>
   ${!navigator.onLine?`<p role="status">${t.offline}</p>`:''}
   ${storageError||failed?`<p role="alert">${t.error}</p>`:''}
@@ -50,7 +49,7 @@ function render(){
 function show(key){
   const {t,page}=state
   dialog.innerHTML=`<div><h2 id="dialogTitle">${t[key]}</h2><button aria-label="${t.close}" data-close>${icon('x')}</button></div>
-  ${key==='more'?link(t,'expenses',page)+link(t,'settings',page):choices(state,key)}`
+  ${choices(state,key)}`
   dialog.showModal()
 }
 document.addEventListener('click',event=>{

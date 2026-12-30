@@ -334,7 +334,9 @@
     "paypal": "PayPal",
     "marketplace": "پرداخت بازارگاه",
     "card": "کارت",
-    "otherOption": "سایر"
+    "otherOption": "سایر",
+    "emptyActive": "هنوز فروشی ثبت نشده است.",
+    "emptyCancelled": "مورد لغوشده‌ای وجود ندارد."
   },
   "expense": {
     "title": "هزینه‌ها",
@@ -365,7 +367,7 @@
     "notes": "یادداشت",
     "save": "ذخیره",
     "cancel": "لغو",
-    "total": "مجموع هزینه فعال",
+    "total": "کل هزینه‌ها",
     "count": "تعداد هزینه‌ها",
     "month": "این ماه",
     "search": "جستجوی هزینه",
@@ -386,13 +388,31 @@
     "processing": "در حال پردازش عکس…",
     "photoError": "پردازش عکس ناموفق بود.",
     "remove": "حذف",
-    "associated": "هزینه‌های اضافی مرتبط"
+    "associated": "هزینه‌های اضافی مرتبط",
+    "derived": "هزینه پالت",
+    "palletPurchase": "خرید پالت",
+    "palletAdditional": "هزینه اضافی پالت",
+    "palletTransport": "حمل‌ونقل پالت",
+    "otherExpenses": "هزینه‌های دیگر",
+    "manual": "هزینه ثبت‌شده",
+    "editPallet": "ویرایش پالت",
+    "openPallet": "بازکردن پالت",
+    "emptyActive": "هنوز هزینه‌ای ثبت نشده است.",
+    "emptyCancelled": "مورد لغوشده‌ای وجود ندارد."
   },
   "dashboardMetrics": [
     "موجودی در دسترس",
     "درآمد ثبت‌شده",
     "پرداخت‌های دریافتی",
     "پرداخت‌های معوق",
-    "هزینه‌های ثبت‌شده"
-  ]
+    "کل هزینه‌ها"
+  ],
+  "nav": {
+    "dashboard": "خانه",
+    "pallets": "پالت",
+    "inventory": "انبار",
+    "sales": "فروش",
+    "expenses": "هزینه",
+    "settings": "تنظیمات"
+  }
 }

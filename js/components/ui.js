@@ -3,7 +3,7 @@ import {languages} from '../core/i18n.js'
 import {themes} from '../core/theme.js'
 import {routes} from '../core/router.js'
 export const icon = (name,cls='')=>`<i aria-hidden="true" class="${cls}" style="--image:url('../assets/icons/${name}.svg')"></i>`
-export const link = (t,key,active)=>`<a href="#${key}" ${key===active?'aria-current="page"':''}>${icon(routes[key])}${t[key]}</a>`
+export const link = (t,key,active)=>`<a href="#${key}" aria-label="${t[key]}" ${key===active?'aria-current="page"':''}>${icon(routes[key])}<span class="nav-label-full">${t[key]}</span><span class="nav-label-short">${t.nav?.[key]||t[key]}</span></a>`
 export function choices({t,lang,theme},key){
   const language = key==='language'
   return `<div class="choices" role="group" aria-label="${t[key]}">${Object.keys(language?languages:themes).map(v=>
@@ -25,4 +25,9 @@ export function initQuantitySteppers(){
 export async function compressPhoto(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('format')
  const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});try{const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',.82)}finally{bitmap.close()}
+}
+
+// One compact collection empty state for all operational modules.
+export function collectionEmpty({iconName,title,description='',href='',action='',resetAttribute=''}){
+ return `<div class="pallet-empty">${icon(iconName)}<h3>${title}</h3>${description?`<p>${description}</p>`:''}${href?`<a class="primary" href="${href}">${icon('plus')}${action}</a>`:resetAttribute?`<button type="button" ${resetAttribute}>${action}</button>`:''}</div>`
 }

@@ -11,10 +11,8 @@ const assert=require('node:assert/strict')
  await p.goto('http://127.0.0.1:8097/')
  const click=s=>p.locator(s).first().click()
  const open=async key=>{
-   if(['expenses','settings'].includes(key)&&await p.locator('nav button').isVisible()){
-     await click('nav button')
-     await click('dialog a[href="#'+key+'"]')
-   }else await click('nav a[href="#'+key+'"]')
+   if(key==='settings' && await p.locator('.header-settings').isVisible()) await click('.header-settings')
+   else await click('nav a[href="#'+key+'"]')
    await p.waitForSelector('nav a[href="#'+key+'"][aria-current]',{state:'attached'})
  }
  const choose=async(key,v)=>{
@@ -46,7 +44,7 @@ const assert=require('node:assert/strict')
          await open(key)
          const bad=await p.evaluate(()=>[document.documentElement.scrollWidth>innerWidth,...Array.from(document.querySelectorAll('a,button')).filter(e=>e.offsetWidth&&(e.offsetWidth<44||e.offsetHeight<44)).map(e=>e.outerHTML)])
          assert.deepEqual(bad,[false],w+lang+key+JSON.stringify(bad))
-         if(!['dashboard','settings','pallets'].includes(key))assert.equal(await p.locator('.large').count(),1)
+         if(['inventory','sales','expenses'].includes(key))assert.equal(await p.locator('.pallet-empty').count(),1)
        }
      }
    }

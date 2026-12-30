@@ -9,8 +9,8 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .title{width:100%}
 .date{margin-block-start:5px;color:var(--muted);gap:7px;font-size:.92em}
 .date i{width:16px;height:16px}
-aside .brand,.status,nav a:nth-child(n+5){display:none}
-aside{position:fixed;inset:auto 0 0;background:var(--panel);border-block-start:1px solid var(--line);z-index:2;padding-block-end:env(safe-area-inset-bottom)}
+aside .brand,.status{display:none}
+aside{position:fixed;inset:auto 8px calc(7px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:16px;z-index:5;padding:6px;box-shadow:0 8px 24px #10182820}
 nav{display:flex}
 nav>*{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:8px 0;font-size:11px;font-weight:600;color:var(--muted);min-height:64px}
 [aria-current],.selected{color:var(--blue)}
@@ -170,6 +170,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
 button:active:not(:disabled),a.primary:active{filter:brightness(.93)}
 @media(max-width:600px){.detail-heading{flex-wrap:wrap}.detail-heading>div:first-child{flex:1 1 100%;min-width:0}}
 #pallet-form .photo-picker .pallet-photo{width:min(100%,220px);aspect-ratio:1;object-fit:cover}
-.finance-overview .pallet-summary{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.finance-line{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-block:10px}.finance-line>strong,.finance-line>p{grid-column:1/-1}.finance-line label{display:grid;gap:5px}.finance-line input{min-height:44px;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--panel);color:var(--ink);font:inherit}.finance-line .quantity-stepper{grid-column:1/-1}.finance-line>button{min-height:44px;color:#c63c39}.finance-overview .pallet-tabs{margin-block:12px}.finance-overview .pallet-list{margin-block-start:12px}
+.finance-line{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-block:10px}.finance-line>strong,.finance-line>p{grid-column:1/-1}.finance-line label{display:grid;gap:5px}.finance-line input{min-height:44px;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--panel);color:var(--ink);font:inherit}.finance-line .quantity-stepper{grid-column:1/-1}.finance-line>button{min-height:44px;color:#c63c39}.finance-overview .pallet-tabs{margin-block:12px}.finance-overview .pallet-list{margin-block-start:12px}
 .filter-dialog input[type=date]{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit}.pallet-related-list{margin:8px 0 0;padding-inline-start:20px}.pallet-related-list li{padding-block:5px}.pallet-related-list a{min-height:36px}
 .pallet-related-list li{display:flex;align-items:center;justify-content:space-between;gap:12px}.pallet-related-list li span{white-space:nowrap;color:var(--muted)}
+
+/* Floating mobile navigation; the desktop rail retains its existing styles. */
+.nav-label-short{display:none}
+.header-settings{display:none}
+@media(max-width:959px){
+ aside{inset-inline:8px;inset-block-end:calc(7px + env(safe-area-inset-bottom));padding:2px 4px;background:color-mix(in srgb,var(--panel) 95%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 24px #1018281c;backdrop-filter:blur(16px)}
+ nav.primary-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;gap:0}
+ nav.primary-nav>a{position:relative;min-width:0;min-height:50px;padding:0;gap:3px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted);font-size:clamp(10px,2.7vw,11px);font-weight:600;line-height:1.2;white-space:nowrap}
+ nav.primary-nav>a[aria-current]{color:var(--blue);background:transparent;box-shadow:none}
+ nav.primary-nav>a:last-child{display:none}
+ nav.primary-nav>a>i{width:22px;height:22px}
+ nav.primary-nav .nav-label-full{display:block}
+ .header-settings{display:flex;justify-content:center;min-width:44px;min-height:44px;padding:0;color:var(--muted)}
+ .header-settings[aria-current]{color:var(--blue);background:var(--soft)}
+ .header-settings i{width:19px;height:19px}
+ main{padding-block-end:calc(100px + env(safe-area-inset-bottom))}
+}
+.pallet-summary:has(>div:nth-child(4):last-child){grid-auto-rows:1fr}
+@media(min-width:960px){.pallet-summary:has(>div:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}[data-theme="dark"] aside{background:color-mix(in srgb,var(--panel) 94%,#000)}}
+
+/* Shared collection empty states keep their contents together. */
+.pallet-empty{align-content:center;grid-auto-rows:max-content;min-height:180px}
+.pallet-empty p{margin:0}

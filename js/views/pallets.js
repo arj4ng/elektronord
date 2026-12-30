@@ -1,6 +1,6 @@
 import {statuses,parseCents,totalCost,selectPallets} from '../domain/pallets.js'
 import {digits} from '../core/i18n.js'
-import {icon,quantityStepper,compressPhoto} from '../components/ui.js'
+import {icon,quantityStepper,compressPhoto,collectionEmpty} from '../components/ui.js'
 import {setDirty,critical} from '../core/critical.js'
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const options=(p,selected)=>statuses.map((v,i)=>`<option value="${v}" ${v===selected?'selected':''}>${p.statuses[i]}</option>`).join('')
@@ -29,7 +29,7 @@ export function palletView({t,fmt,lang,products=[],sales=[],expenses=[]},rows,ha
 }
 function palletResults({t,fmt},rows,filters){
  const p=t.pallet,filtered=selectPallets(rows,filters)
- if(!filtered.length){const empty=!rows.length,archive=filters.archived&&!rows.some(r=>r.archivedAt),body=empty?p.emptyBody:archive?p.emptyArchive:p.noMatch;return `<div class="pallet-empty">${icon(empty?'layers':'search')}<h3>${empty?p.emptyTitle:body}</h3>${empty?`<p>${body}</p><a class="primary" href="#pallets/new">${icon('plus')}${p.new}</a>`:!archive?`<button data-pallet-ui="clear-filters">${p.clearFilters}</button>`:''}</div>`}
+ if(!filtered.length){const hasFilters=Object.entries(filters).some(([k,v])=>k!=='archived'&&k!=='sort'&&v),empty=!filters.archived&&!rows.some(r=>!r.archivedAt)&&!hasFilters,archive=filters.archived&&!rows.some(r=>r.archivedAt)&&!hasFilters;return collectionEmpty({iconName:empty?'layers':'search',title:empty?p.emptyTitle:archive?p.emptyArchive:p.noMatch,description:empty?p.emptyBody:'',href:empty?'#pallets/new':'',action:empty?p.new:p.clearFilters,resetAttribute:!empty&&!archive?'data-pallet-ui="clear-filters"':''})}
  return `<div class="pallet-list">${filtered.map(r=>`<a class="card pallet-card" href="#pallets/${esc(r.id)}"><div class="pallet-thumb">${r.photo?`<img src="${esc(r.photo)}" alt="">`:icon('layers')}</div><div class="pallet-card-main"><strong><bdi>${esc(r.name||r.number)}</bdi></strong><div class="record-number"><bdi dir="ltr">${esc(r.number)}</bdi> · <bdi>${esc(r.supplier||'—')}</bdi></div><div class="card-meta"><span class="status-pill status-${r.status}">${p.statuses[statuses.indexOf(r.status)]}</span><span>${fmt.shortDate(new Date(r.purchaseDate+'T12:00:00'))}</span></div></div><strong class="card-cost"><bdi>${fmt.money(totalCost(r))}</bdi></strong></a>`).join('')}</div>`
 }
 export function initPalletEvents({getStorage,getState,refresh}){
