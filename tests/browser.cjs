@@ -8,7 +8,7 @@ const assert=require('node:assert/strict')
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  p.on('pageerror',e=>errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
- await p.goto('http://127.0.0.1:8071/')
+ await p.goto('http://127.0.0.1:8097/')
  const click=s=>p.locator(s).first().click()
  const open=async key=>{
    if(['expenses','settings'].includes(key)&&await p.locator('nav button').isVisible()){
@@ -22,6 +22,7 @@ const assert=require('node:assert/strict')
    await click('dialog [data-'+key+'='+v+']')
  }
  await p.waitForSelector('h1')
+ await p.waitForTimeout(1200)
  await p.keyboard.press('Tab')
  assert(await p.evaluate(()=>document.activeElement.tagName==='A'))
  await p.focus('[data-open=language]')
@@ -45,7 +46,7 @@ const assert=require('node:assert/strict')
          await open(key)
          const bad=await p.evaluate(()=>[document.documentElement.scrollWidth>innerWidth,...Array.from(document.querySelectorAll('a,button')).filter(e=>e.offsetWidth&&(e.offsetWidth<44||e.offsetHeight<44)).map(e=>e.outerHTML)])
          assert.deepEqual(bad,[false],w+lang+key+JSON.stringify(bad))
-         if(!['dashboard','settings'].includes(key))assert.equal(await p.locator('.large').count(),1)
+         if(!['dashboard','settings','pallets'].includes(key))assert.equal(await p.locator('.large').count(),1)
        }
      }
    }
@@ -60,7 +61,7 @@ const assert=require('node:assert/strict')
  await p.waitForSelector('.metric')
  await p.goForward()
  await p.waitForSelector('.settings')
- assert(await p.evaluate(async()=> (await indexedDB.databases()).some(db=>db.name==='ElektroNord'&&db.version===1)))
+ assert(await p.evaluate(async()=> (await indexedDB.databases()).some(db=>db.name==='ElektroNord'&&db.version===2)))
  assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })()

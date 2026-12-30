@@ -5,7 +5,8 @@ export function formatting(locale){
   const number = new Intl.NumberFormat(locale)
   const money = new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'})
   const date = new Intl.DateTimeFormat(locale,{dateStyle:'full',calendar:'gregory'})
-  return {number:n=>number.format(n),money:cents=>money.format(cents/100),date:d=>date.format(d)}
+  const shortDate = new Intl.DateTimeFormat(locale,{dateStyle:'medium',calendar:'gregory'})
+  return {number:n=>number.format(n),money:cents=>money.format(cents/100),date:d=>date.format(d),shortDate:d=>shortDate.format(d)}
 }
 export async function dictionaries(){
   return Object.fromEntries(await Promise.all(Object.keys(locales).map(async key=>{

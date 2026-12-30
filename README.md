@@ -1,6 +1,6 @@
 # ElektroNord Manager
 
-Local-first, category-neutral business application. German and Persian; no backend, accounts or automatic sync. Phase 1.5 adds offline shell and database backup. Business CRUD is not implemented.
+Local-first, category-neutral business application. German and Persian; no backend, accounts or automatic sync. Phase 1.5 adds offline shell and database backup. Phase 2 adds local pallet management and photograph backup. Chrome verification is documented in ROADMAP.md.
 
 ## Local development
 
@@ -27,8 +27,14 @@ Data stays in IndexedDB on this device; GitHub receives only deployed applicatio
 
 In Settings → Datensicherung / پشتیبان‌گیری select export and save the JSON externally. For restore, select a backup, inspect its preview, then confirm replacement. All database stores are replaced in one IndexedDB transaction. Invalid or incompatible format/schema versions are rejected. Export date, schema version and per-store counts are included. Backup reminder is in-app only, defaults to weekly and appears only when business records exist. No push scheduling.
 
-Current limitations: the database contains only the settings store; language, theme, backup date and reminder preferences in localStorage are not included. Binary attachments and other non-JSON values are not supported: export fails instead of silently omitting them. Extend and test the format before adding attachments or business entities. The browser download dialog supplies saving and sharing where supported; no direct native share action exists. Physical-device installation and browser eviction behavior require device testing.
+Phase 2 adds a pallet store and stores a compressed image as a data URL within each pallet. Backup format v2 includes pallets, images and language, theme, reminder and last-export preferences. Version 1 backups remain supported. IndexedDB replacement uses one transaction; preference writes use compensating rollback because localStorage cannot join that transaction. A browser or device interruption between those operations can leave preferences and records from different backups. Simulated failure, update and offline checks passed in isolated Chrome; physical devices and other browsers remain unverified. Other non-JSON values are not supported. The browser download dialog supplies saving and sharing where supported; no direct native share action exists. Physical-device installation and browser eviction behavior require device testing.
 
 ## Development and verification
 
 Run `node --test tests/core.mjs`. Optional browser suite: serve on port 8071 and run `node tests/browser.cjs` with `playwright-core` available via `NODE_PATH` and Chrome installed. Use isolated browser profiles and test databases, never fictional production records. IndexedDB migrations in `js/core/storage.js` are append-only. Every future entity must enter backup and restore immediately, including attachment encoding, validation and tests. Future records need UUID, creation and modification timestamps, revision and deletion tracking where needed. For manual merging match UUIDs, import unknown records, avoid duplicates, preserve deletions, detect conflicting edits, never silently overwrite conflicting financial records and validate pallet/product/sale/expense relationships. No merge UI exists yet.
+
+Phase 2 adds pallet creation, editing, search, filters, status, archiving, deletion and a compressed photograph. See ROADMAP.md for verification scope and outstanding device tests.
+
+Pallet overview supports live search, status and sort filters, archive tabs and responsive record cards. The editor keeps optional fields under additional information. See ROADMAP.md for verification scope and remaining device checks.
+
+Pallet browser checks: serve the project on port 8097; with `playwright-core` available via `NODE_PATH` and Chrome installed, run `node tests/pallet-browser.cjs`, `node tests/pallet-workflow-browser.cjs`, `node tests/migration-browser.cjs`, and `node tests/browser.cjs`. Use isolated profiles.

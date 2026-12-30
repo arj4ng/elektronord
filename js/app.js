@@ -5,6 +5,7 @@ import {openStorage} from './core/storage.js'
 import {icon,link,choices} from './components/ui.js'
 import {dashboard} from './views/dashboard.js'
 import {empty,settings} from './views/other.js'
+import {palletView,initPalletEvents,hasUnsaved,clearUnsaved} from './views/pallets.js'
 
 const app=document.querySelector('#app')
 const dialog=document.querySelector('dialog')
@@ -13,10 +14,13 @@ let lang=preference('language',locales,'de')
 let theme=preference('theme',themes,'system')
 let storageError=false
 let state, storage, backupPreview, installPrompt, registration, updateReady=false
+let pallets=[]
+async function refreshPallets(){if(storage){pallets=await storage.all('pallets');if(hasUnsaved()){state.pallets=pallets;return}render()}}
+initPalletEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
 const brand=`<div class="brand" dir="ltr"><img width="34" height="34" src="assets/branding/mark.svg" alt="">ElektroNord</div>`
 function render(){
   const page=current(),t=copy[lang],fmt=formatting(locales[lang])
-  state={page,t,fmt,lang,theme}
+  state={page,t,fmt,lang,theme,pallets}
   const root=document.documentElement
   root.lang=locales[lang]
   root.dir=lang==='fa'?'rtl':'ltr'
@@ -32,7 +36,7 @@ function render(){
   ${updateReady?`<div class="update-banner" role="status">${t.update} <button data-action="update">${t.reload}</button></div>`:''}
   ${!navigator.onLine?`<p role="status">${t.offline}</p>`:''}
   ${storageError||failed?`<p role="alert">${t.error}</p>`:''}
-  ${(page==='dashboard'?dashboard:page==='settings'?settings:empty)(state)}</main>`
+  ${page==='pallets'?palletView(state,pallets,location.hash):(page==='dashboard'?dashboard:page==='settings'?settings:empty)(state)}</main>`
   if(page==='settings') refreshSettings()
 }
 function show(key){
@@ -53,13 +57,18 @@ document.addEventListener('click',event=>{
   const modal=dialog.open
   if(modal) dialog.close()
   if(!language&&!appearance) return
+  if(hasUnsaved() && !confirm(state.t.pallet.discard))return
+  if(hasUnsaved())clearUnsaved()
   if(language){lang=language;save('language',lang)}
   if(appearance){theme=appearance;save('theme',theme)}
   render()
   const key=language?'language':'appearance'
   app.querySelector(modal?`[data-open="${key}"]`:`[data-${key}][aria-pressed=true]`).focus({preventScroll:true})
 })
+let previousHash=location.hash
 window.addEventListener('hashchange',()=>{
+  if(hasUnsaved()){if(!confirm(state.t.pallet.discard)){location.hash=previousHash;return}clearUnsaved()}
+  previousHash=location.hash
   dialog.close()
   render()
   scrollTo(0,0)
@@ -67,7 +76,7 @@ window.addEventListener('hashchange',()=>{
 })
 function unavailable(){storageError=true;render()}
 render()
-openStorage(unavailable).then(db=>{storage=db;if(current()==='settings')refreshSettings()}).catch(unavailable)
+openStorage(unavailable).then(async db=>{storage=db;await refreshPallets()}).catch(unavailable)
 
 function pref(key,fallback){try{return localStorage.getItem('en.'+key)||fallback}catch{return fallback}}
 function setPref(key,value){try{localStorage.setItem('en.'+key,value)}catch{}}
@@ -118,8 +127,8 @@ async function handleAction(action){
       const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)
       setPref('lastBackup',now.toISOString());message(t.exported);refreshSettings()
     }
-    if(action==='restore' && backupPreview && confirm(t.confirm)){await storage.restore(backupPreview);backupPreview=null;document.getElementById('backup-preview').hidden=true;message(t.restored);refreshSettings()}
-  }catch(error){message(t.backupError)}
+    if(action==='restore' && backupPreview && confirm(t.confirm)){await storage.restore(backupPreview);backupPreview=null;lang=preference('language',locales,'de');theme=preference('theme',themes,'system');await refreshPallets();message(state.t.restored);refreshSettings()}
+  }catch(error){message(error.message==='preference-recovery-failed'?t.preferenceRecoveryError:t.backupError)}
 }
 document.addEventListener('change',async event=>{
   if(event.target.id==='reminder'){setPref('backupReminder',event.target.value);refreshSettings()}
@@ -134,13 +143,13 @@ document.addEventListener('change',async event=>{
   }
 })
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(current()==='settings')refreshSettings()})
-window.addEventListener('online',render);window.addEventListener('offline',render)
+window.addEventListener('online',()=>{if(!hasUnsaved())render()});window.addEventListener('offline',()=>{if(!hasUnsaved())render()})
 if('serviceWorker' in navigator){
   let refreshing=false
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload()}})
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     registration=reg
-    const check=()=>{if(reg.waiting && navigator.serviceWorker.controller){updateReady=true;render()}}
+    const check=()=>{if(reg.waiting && navigator.serviceWorker.controller){updateReady=true;if(!hasUnsaved())render()}}
     check();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',check))
     reg.update().catch(()=>{})
   }).catch(()=>{})

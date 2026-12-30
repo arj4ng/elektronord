@@ -10,3 +10,6 @@
 - Business data stays on device; never commit records or backup exports. Explain eviction and external backup needs in both languages.
 - Every new entity and attachment must support validated, transaction-safe backup and restore when introduced. Never silently omit binary data. Preserve database data during updates; migrations remain non-destructive.
 - Version the service-worker shell cache and update its complete local asset list with every shell change. Test offline startup and updates under a repository subdirectory.
+
+- Test backup failure recovery, offline subdirectory updates and migration safety before every relevant release. See ROADMAP.md.
+- Keep mobile workflows content-first: compact headers and summaries, progressive disclosure, accessible controls and clear focus. Apply shared patterns consistently in both languages and themes.
