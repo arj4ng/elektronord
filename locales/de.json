@@ -169,5 +169,6 @@
     "dateSection": "Lieferung",
     "number": "Palettennummer"
   },
-  "preferenceRecoveryError": "Einstellungen konnten nicht vollständig zurückgesetzt werden. Prüfe Sprache, Darstellung und Backup-Erinnerung in den Einstellungen."
+  "preferenceRecoveryError": "Einstellungen konnten nicht vollständig zurückgesetzt werden. Prüfe Sprache, Darstellung und Backup-Erinnerung in den Einstellungen.",
+  "updated": "Anwendung wurde aktualisiert."
 }

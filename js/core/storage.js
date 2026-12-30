@@ -1,3 +1,4 @@
+import {critical} from './critical.js'
 // Migrations are append-only and run in the upgrade transaction.
 const migrations = [db => db.createObjectStore('settings', {keyPath:'id'}), db => db.createObjectStore('pallets', {keyPath:'id'})]
 const prefKeys=['language','theme','backupReminder','lastBackup']
@@ -63,7 +64,7 @@ export function openStorage(onUnavailable=()=>{}, name='ElektroNord') {
           tx.oncomplete=()=>done(saved);tx.onabort=()=>fail(tx.error||Error('Save failed'))
         }catch(error){if(tx)tx.abort();fail(error)}
       })}
-      resolve({get:(store,id)=>run(store,'readonly',s=>s.get(id)),all:store=>run(store,'readonly',s=>s.getAll()),put:(store,record)=>run(store,'readwrite',s=>s.put({...record,id:record.id ?? crypto.randomUUID()})),delete:(store,id)=>run(store,'readwrite',s=>s.delete(id)),savePallet,snapshot,validate,restore,close:()=>db.close()})
+      resolve({get:(store,id)=>critical(()=>run(store,'readonly',s=>s.get(id))),all:store=>critical(()=>run(store,'readonly',s=>s.getAll())),put:(store,record)=>critical(()=>run(store,'readwrite',s=>s.put({...record,id:record.id ?? crypto.randomUUID()}))),delete:(store,id)=>critical(()=>run(store,'readwrite',s=>s.delete(id))),savePallet:record=>critical(()=>savePallet(record)),snapshot:()=>critical(snapshot),validate,restore:backup=>critical(()=>restore(backup)),close:()=>db.close()})
     }
   })
 }

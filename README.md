@@ -6,20 +6,16 @@ Local-first, category-neutral business application. German and Persian; no backe
 
 Run `python3 -m http.server 8071 --bind 127.0.0.1` in the project directory. Open `http://127.0.0.1:8071/`. HTTP is required for modules and service workers. No install or build step.
 
-## GitHub Pages deployment
+## Manual release workflow
 
-1. Create a repository only when authorized. Never commit business data or backups.
-2. Copy project files to its default branch root and push them.
-3. In repository Settings → Pages, select “Deploy from a branch”, the default branch and `/ (root)`, then save.
-4. Open `https://USERNAME.github.io/REPOSITORY/` after Pages finishes deployment. Repository name and capitalization must match. HTTPS is required outside localhost.
-5. After changing shell assets, increment `CACHE` in `sw.js` before deployment. Keep its asset list complete. Reload online and accept the update when prompted.
+The project owner reviews changes and manually manages commits, pushes and deployments. Agents must not commit or push without explicit authorization, publish automatically, or force-push. Never commit business data, backup exports or screenshots. After changing shell assets, update the version and complete asset list in `sw.js`. The existing GitHub Pages project-site path remains unchanged.
 
 ## Installation and use
 
 - iPhone: open the site in Safari → Share → Add to Home Screen. Open from the Home Screen.
 - Android: open in Chrome and use the install prompt when available, or Chrome menu → Install app/Add to Home screen.
 - Desktop: use a current browser; where supported use its install control. Each browser profile and device has its own database. Transfer via backup and restore.
-- Visit online once and let the service worker install before going offline. Cached shell, languages, fonts and icons then support offline startup. An update appears when a new worker is ready; select update to reload. Existing IndexedDB data is retained. Close and reopen other tabs if needed.
+- Visit online once and let the service worker install before going offline. Cached shell, languages, fonts and icons then support offline startup. When open, the app checks for updates on startup, when visible or online again, and periodically while visible. A complete new shell is prepared before activation. Cooperating windows defer activation during unsaved edits, database activity, photo processing and backups; they reload when safe and keep their route and local data. A short localized notice confirms the update. A closed Android PWA does not update immediately in the background. The first transition from the old Phase 2 version may wait until all old tabs are closed, because those tabs cannot participate in the safety handshake. Unresponsive windows or browsers without `inert` support can delay later updates too; closing those windows allows activation. Browser or process interruption is not a guarantee of transactional preferences or a substitute for backups.
 
 ## Data and backups
 
@@ -38,3 +34,5 @@ Phase 2 adds pallet creation, editing, search, filters, status, archiving, delet
 Pallet overview supports live search, status and sort filters, archive tabs and responsive record cards. The editor keeps optional fields under additional information. See ROADMAP.md for verification scope and remaining device checks.
 
 Pallet browser checks: serve the project on port 8097; with `playwright-core` available via `NODE_PATH` and Chrome installed, run `node tests/pallet-browser.cjs`, `node tests/pallet-workflow-browser.cjs`, `node tests/migration-browser.cjs`, and `node tests/browser.cjs`. Use isolated profiles.
+
+Phase 2.1 uses a contextual mobile form header, hides primary navigation while editing, and keeps save actions in normal document flow to avoid covering fields. Automated update checks use the repository subdirectory in isolated Chrome tests: `NODE_PATH=… node tests/updates-browser.cjs`. For form checks, serve on port 8097 and run `NODE_PATH=… node tests/form-browser.cjs`. Physical Android keyboard behavior and other browsers remain unverified.

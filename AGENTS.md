@@ -13,3 +13,7 @@
 
 - Test backup failure recovery, offline subdirectory updates and migration safety before every relevant release. See ROADMAP.md.
 - Keep mobile workflows content-first: compact headers and summaries, progressive disclosure, accessible controls and clear focus. Apply shared patterns consistently in both languages and themes.
+- Never create Git commits without explicit user authorization. Never push to a remote repository without explicit user authorization.
+- Never automatically publish or deploy changes. Never force-push.
+- Leave implemented and verified changes in the working tree. Report changed files, verification results and release readiness. Read-only Git inspection is permitted.
+- Use a compact contextual form header on mobile, hide primary navigation while editing, and ensure all fields remain reachable without action-bar overlap.
