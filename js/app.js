@@ -2,13 +2,15 @@ import {current,routes} from './core/router.js'
 import {dictionaries,locales,formatting} from './core/i18n.js'
 import {themes,preference,save,failed} from './core/theme.js'
 import {openStorage} from './core/storage.js'
-import {icon,link,choices} from './components/ui.js'
+import {icon,link,choices,initQuantitySteppers} from './components/ui.js'
 import {dashboard} from './views/dashboard.js'
 import {empty,settings} from './views/other.js'
 import {palletView,initPalletEvents,hasUnsaved,clearUnsaved} from './views/pallets.js'
 import {critical,beginCritical} from './core/critical.js'
 import {startUpdates} from './core/updates.js'
+import {inventoryView,initInventoryEvents,inventoryUnsaved,clearInventoryUnsaved} from './views/inventory.js'
 
+initQuantitySteppers()
 const app=document.querySelector('#app')
 const dialog=document.querySelector('dialog')
 const copy=await dictionaries()
@@ -17,14 +19,15 @@ let lang=preference('language',locales,'de')
 let theme=preference('theme',themes,'system')
 let storageError=false
 let state, storage, backupPreview, installPrompt
-let pallets=[]
-async function refreshPallets(){if(storage){pallets=await storage.all('pallets');if(hasUnsaved()){state.pallets=pallets;return}render()}}
+let pallets=[],products=[]
+async function refreshPallets(){if(storage){pallets=await storage.all('pallets');products=await storage.all('products');if(hasUnsaved()||inventoryUnsaved()){state.pallets=pallets;state.products=products;return}render()}}
 initPalletEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
+initInventoryEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
 const brand=`<div class="brand" dir="ltr"><img width="34" height="34" src="assets/branding/mark.svg" alt="">ElektroNord</div>`
 function render(){
   const page=current(),t=copy[lang],fmt=formatting(locales[lang])
-  const formPage=page==='pallets' && (location.hash==='#pallets/new'||/\/edit$/.test(location.hash))
-  state={page,t,fmt,lang,theme,pallets}
+  const formPage=(page==='pallets' && (location.hash==='#pallets/new'||/\/edit$/.test(location.hash)))||(page==='inventory'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))
+  state={page,t,fmt,lang,theme,pallets,products}
   const root=document.documentElement
   root.lang=locales[lang]
   root.dir=lang==='fa'?'rtl':'ltr'
@@ -39,7 +42,7 @@ function render(){
   <div class="title"><h1 tabindex="-1">${t[page]}</h1>${page==='dashboard'?`<div class="date">${icon('calendar-days')}${fmt.date(new Date())}</div>`:''}</div></header>
   ${!navigator.onLine?`<p role="status">${t.offline}</p>`:''}
   ${storageError||failed?`<p role="alert">${t.error}</p>`:''}
-  ${page==='pallets'?palletView(state,pallets,location.hash):(page==='dashboard'?dashboard:page==='settings'?settings:empty)(state)}</main>`
+  ${page==='pallets'?palletView(state,pallets,location.hash):page==='inventory'?inventoryView(state,products,pallets,location.hash):(page==='dashboard'?dashboard:page==='settings'?settings:empty)(state)}</main>`
   if(page==='settings') refreshSettings()
 }
 function show(key){
@@ -60,8 +63,8 @@ document.addEventListener('click',event=>{
   const modal=dialog.open
   if(modal) dialog.close()
   if(!language&&!appearance) return
-  if(hasUnsaved() && !confirm(state.t.pallet.discard))return
-  if(hasUnsaved())clearUnsaved()
+  if((hasUnsaved()||inventoryUnsaved()) && !confirm(state.t.pallet.discard))return
+  if(hasUnsaved())clearUnsaved();if(inventoryUnsaved())clearInventoryUnsaved()
   if(language){lang=language;save('language',lang)}
   if(appearance){theme=appearance;save('theme',theme)}
   render()
@@ -71,7 +74,7 @@ document.addEventListener('click',event=>{
 let previousHash=location.hash
 window.addEventListener('hashchange',()=>{
   if(location.hash===previousHash)return
-  if(hasUnsaved()){if(!confirm(state.t.pallet.discard)){location.hash=previousHash;return}clearUnsaved()}
+  if(hasUnsaved()||inventoryUnsaved()){if(!confirm(state.t.pallet.discard)){location.hash=previousHash;return}if(hasUnsaved())clearUnsaved();if(inventoryUnsaved())clearInventoryUnsaved()}
   previousHash=location.hash
   dialog.close()
   render()
@@ -149,5 +152,5 @@ document.addEventListener('change',async event=>{
   }
 })
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(current()==='settings')refreshSettings()})
-window.addEventListener('online',()=>{if(!hasUnsaved())render()});window.addEventListener('offline',()=>{if(!hasUnsaved())render()})
+window.addEventListener('online',()=>{if(!hasUnsaved()&&!inventoryUnsaved())render()});window.addEventListener('offline',()=>{if(!hasUnsaved()&&!inventoryUnsaved())render()})
 manualUpdateCheck=startUpdates(()=>{const notice=document.createElement('div');notice.className='update-toast';notice.setAttribute('role','status');notice.textContent=state.t.updated;document.body.append(notice);setTimeout(()=>notice.remove(),5000)})

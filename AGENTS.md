@@ -26,3 +26,12 @@
 - In another terminal, run suites individually with the prefix above: `node tests/pallet-browser.cjs`, `node tests/pallet-workflow-browser.cjs`, `node tests/migration-browser.cjs`, `node tests/browser.cjs`, `node tests/form-browser.cjs`. `tests/updates-browser.cjs` creates its own temporary subdirectory server and isolated test copy; it does not need the port 8097 server.
 - Browser scripts launch `chromium` with `channel: 'chrome'`; install Google Chrome if Playwright reports that channel unavailable. Tests use disposable browser contexts and temporary site copies. Keep generated screenshots and business records out of Git.
 - Core tests remain `node --test tests/core.mjs` and need no browser dependency.
+
+## UI verification for all modules
+
+- Approved UI patterns are the visual source of truth, including sales, expenses and financial modules. Reuse shared components.
+- Inspect rendered mobile and desktop layouts in representative empty and populated states before completion.
+- Functional tests do not establish visual quality. Never claim completion while required visual verification remains outstanding.
+
+- Follow [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Reuse shared components before creating new ones; improve shared patterns globally where appropriate.
+- Avoid duplicated module-specific styling. Preserve localization, responsive behavior and consistent interactions. Inspect actual rendered UI before declaring completion.

@@ -1,0 +1,15 @@
+# ElektroNord UI foundation
+
+Use existing patterns before adding module-specific styling. Keep German and Persian copy in locale files, use logical CSS and check RTL, keyboard and touch behavior.
+
+- Shell: `main`, `header`, `.tools`, navigation and `.form-shell` in `css/layout.css`. Editing hides mobile navigation; actions remain in document flow.
+- Collections: `.pallet-overview`, `.overview-title`, `.pallet-summary`, `.search-toolbar`, `.pallet-tabs`, `.pallet-list`, `.pallet-card` and `.pallet-empty`. Put empty states outside the grid.
+- Detail: `.pallet-detail`, `.text-back`, `.detail-heading`, `.detail-actions`, `.action-menu` and `.detail-panel`.
+- Forms: `.pallet-form`, `.form-intro`, `.form-section`, `.form-grid`, `.form-extra`, `.currency-field` and `.pallet-actions.form-actions`. Monetary values use `parseCents`; store integer cents.
+- Quantity: `quantityStepper` and `initQuantitySteppers` in `js/components/ui.js`. Configure limits, step and localized accessible labels; use only for integer quantities.
+- Photographs: `.photo-picker`, `.photo-empty` and `.photo-controls`; `compressPhoto` in `js/components/ui.js`. Keep staged changes and backup coverage for each entity. Use same accepted formats, visible processing status, 44px action targets and localized accessible labels for single and multiple-photo pickers. File-picker cancellation leaves staged photos unchanged.
+- Dialogs: native `dialog` with `.filter-dialog`, `.dialog-heading` and `.filter-actions`; preserve focus and keyboard dismissal. Destructive confirmations use localized native confirmation prompts. Confirm archive and permanent deletion consistently; preserve cancel as the safe default.
+- Buttons: `.primary` for primary actions; bordered controls for secondary actions; `.danger` for destructive actions. `:focus-visible`, touch size and reduced motion are global.
+- Colors, typography, touch size and motion: custom properties in `css/base.css`. Reuse tokens before introducing new ones.
+
+Inspect rendered, representative mobile and desktop states in both directions and themes. Automated tests do not establish visual quality. Keep screenshots and test records outside production assets and the user's data.

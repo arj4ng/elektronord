@@ -1,6 +1,6 @@
 # ElektroNord Manager
 
-Local-first, category-neutral business application. German and Persian; no backend, accounts or automatic sync. Phase 1.5 adds offline shell and database backup. Phase 2 adds local pallet management and photograph backup. Chrome verification is documented in ROADMAP.md.
+Local-first, category-neutral business application. German and Persian; no backend, accounts or automatic sync. Phase 1.5 adds offline shell and database backup. Phase 2 adds local pallet management and photograph backup. Phase 3 adds product inventory and inspection. Phase 3 update-safety checks cover unsaved product entry/editing, photo processing, save-and-add, backup export/restore, and preservation of records, photos and preferences. Chrome results and remaining physical-device checks are in ROADMAP.md.
 
 ## Local development
 
@@ -37,4 +37,14 @@ Pallet browser checks: serve the project on port 8097; with `playwright-core` av
 
 Phase 2.1 uses a contextual mobile form header, hides primary navigation while editing, and keeps save actions in normal document flow to avoid covering fields. Automated update checks use the repository subdirectory in isolated Chrome tests: `NODE_PATH=… node tests/updates-browser.cjs`. For form checks, serve on port 8097 and run `NODE_PATH=… node tests/form-browser.cjs`. Physical Android keyboard behavior and other browsers remain unverified.
 
-Phase 2.2 adds shrinkable native date controls for WebKit grids, a reusable localized image picker, locale-formatted EUR fields with comma/period/Persian decimal separators and Persian/Latin digit input, and a Settings update check. The shell cache and Settings version share identifier 0.2.0; the cache includes the camera icon. Image removal stays staged in the form until save; cancel leaves stored image unchanged. Chrome regression suites cover photo backup round-trip, photo replacement/removal, migration, update safety, form reachability, and 320–1440 px responsive layouts across German/Persian and light/dark. The test-only Playwright setup is documented in AGENTS.md. Actual iOS/WebKit and physical-device checks remain outstanding.
+Phase 2.2 adds shrinkable native date controls for WebKit grids, a reusable localized image picker, locale-formatted EUR fields with comma/period/Persian decimal separators and Persian/Latin digit input, and a Settings update check. The shell cache and Settings version share identifier 0.3.0; the cache includes the camera icon. Image removal stays staged in the form until save; cancel leaves stored image unchanged. Chrome regression suites cover photo backup round-trip, photo replacement/removal, migration, update safety, form reachability, and 320–1440 px responsive layouts across German/Persian and light/dark. The test-only Playwright setup is documented in AGENTS.md. Actual iOS/WebKit and physical-device checks remain outstanding.
+
+## Phase 3 · Product inventory
+
+Schema 3 adds the products store. Product records carry generated PROD identifiers, separate condition, inspection and listing states, integer-cent asking prices, optional pallet references and compressed photo arrays. Backup format v3 includes products and photos, validates SKU and product-to-pallet references, and imports legacy v1 and v2 backups. Pallet deletion is blocked when products reference it. Product records remain local.
+
+Inventory provides product creation and editing, archive/restore/delete, active and archived views, search, pallet/condition/inspection/listing filters and creation/name/price sorting. Photos are compressed locally and stored once per product record. Physical phone camera behavior, iOS/WebKit, and interruption testing during photo processing remain outstanding.
+
+Phase 3.1 inventory UI corrections remain in progress. The test-only `tests/inventory-layout-browser.cjs` checks empty-result width, form structure, action sizing and overflow. Full visual and release verification remains outstanding; see ROADMAP.md.
+
+Shared UI patterns and developer guidance are documented in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Browser-only checks include `tests/shared-ui-browser.cjs` and `tests/product-photo-browser.cjs`, using the test-only Playwright setup in AGENTS.md.

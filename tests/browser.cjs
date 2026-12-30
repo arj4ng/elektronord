@@ -61,7 +61,7 @@ const assert=require('node:assert/strict')
  await p.waitForSelector('.metric')
  await p.goForward()
  await p.waitForSelector('.settings')
- assert(await p.evaluate(async()=> (await indexedDB.databases()).some(db=>db.name==='ElektroNord'&&db.version===2)))
+ assert(await p.evaluate(async()=> (await indexedDB.databases()).some(db=>db.name==='ElektroNord'&&db.version===3)))
  assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })()
