@@ -5,6 +5,7 @@ const assert=require('node:assert/strict')
  try{
   const context=await browser.newContext(),page=await context.newPage(),errors=[]
   page.on('pageerror',e=>errors.push(e.message))
+  await page.addInitScript(()=>{if(localStorage.getItem('en.language')===null)localStorage.setItem('en.language','de')})
   await page.goto('http://127.0.0.1:8097/');await page.waitForSelector('h1');await page.waitForTimeout(300)
   const result=await page.evaluate(async()=>{
    const {openStorage}=await import('./js/core/storage.js'),db=await openStorage(()=>{},'ElektroNord')

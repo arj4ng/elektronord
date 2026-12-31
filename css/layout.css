@@ -38,6 +38,7 @@ section{margin-block-start:26px}
 .large{min-height:45vh}
 .large h2{margin-block:20px 6px}
 .settings{max-width:650px}
+#app [hidden]{display:none!important}
 .settings section{padding:var(--pad)}
 .choices{display:flex;padding:4px;box-shadow:none;background:var(--bg)}
 .choices button{flex:1;padding:2px;gap:5px;font-size:.94em}
@@ -196,3 +197,46 @@ button:active:not(:disabled),a.primary:active{filter:brightness(.93)}
 /* Shared collection empty states keep their contents together. */
 .pallet-empty{align-content:center;grid-auto-rows:max-content;min-height:180px}
 .pallet-empty p{margin:0}
+
+/* Dashboard overview reuses metric tiles at a compact row size. */
+.overview-rows .tile{width:32px;height:32px}
+.overview-rows a>span{min-width:0}
+
+/* Compact grouped settings. */
+.settings-grouped{max-width:680px;margin-block:22px 0}
+.settings-grouped .settings-section{padding:0;margin:0 0 22px}
+.settings-section>h2{margin:0 0 8px;padding-inline:4px;color:var(--muted);font-size:.86em;letter-spacing:0;font-weight:650}
+.settings-card{display:block;overflow:hidden;padding:0}
+.settings-choice-row,.settings-row{padding:12px 14px}
+.settings-choice-row+.settings-choice-row,.settings-card>.settings-row+.settings-row,.settings-card>.settings-row+.settings-action,.settings-card>.settings-action+.settings-row,.settings-card>.settings-action+.settings-action,.settings-card>.settings-install,.settings-info{border-block-start:1px solid var(--line)}
+.settings-row-heading{display:flex;align-items:center;gap:10px;margin-block-end:9px}
+.settings-grouped .tile{width:32px;height:32px}
+.settings-grouped .tile:before{width:18px;height:18px}
+.settings-choice-row .choices{width:100%;gap:3px;border-radius:10px}
+.settings-choice-row .choices button{min-width:0;min-height:44px;flex-direction:row;font-size:.9em}
+.settings-choice-row .choices button[aria-pressed=true]{color:var(--blue)}
+.settings-row{display:flex;align-items:center;gap:11px;min-height:58px;width:100%;text-align:start;border-radius:0}
+.settings-action{font:inherit;color:inherit;background:transparent;cursor:pointer}
+.settings-file{cursor:pointer;position:relative}
+.settings-file:focus-within{outline:3px solid var(--blue);outline-offset:-3px}
+.settings-file-input{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+.settings-copy{display:grid;gap:1px;flex:1;min-width:0;text-align:start}
+.settings-copy strong{font-weight:650}
+.settings-copy small{color:var(--muted);font-size:.82em;line-height:1.45;font-weight:400}
+.settings-value{color:var(--muted);font-size:.85em;text-align:end;overflow-wrap:anywhere}
+.settings-row .forward{width:16px;height:16px;flex:none}
+.settings-row .backup-select{width:auto;max-width:48%;min-height:44px;padding:8px;font-size:.88em}
+.settings-card>.settings-row:not(:first-child){border-block-start:1px solid var(--line)}
+.settings-metadata{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 14px;border-block-start:1px solid var(--line);font-size:.8em;color:var(--muted)}
+.settings-notice:not(:empty){padding:10px 14px;font-size:.88em;overflow-wrap:anywhere}
+.settings-info summary{cursor:pointer;padding:14px;font-weight:600;color:var(--blue)}
+.settings-info>div{padding:0 14px 14px;display:grid;gap:8px;font-size:.88em}
+.settings-info p{margin:0}
+.settings-footer{text-align:center;color:var(--muted);font-size:.8em;padding:0 0 10px}
+
+/* Shared form control states. Native date and select behavior remains available. */
+.pallet-form textarea{resize:vertical;overflow-y:hidden;min-height:88px}
+.pallet-form :is(input:not([type=checkbox]):not([type=file]),textarea,select),.filter-dialog :is(input,select),.status-panel select,.settings-row select{transition:border-color .15s,box-shadow .15s}
+.pallet-form :is(input,textarea,select):focus-visible,.filter-dialog :is(input,select):focus-visible,.status-panel select:focus-visible,.settings-row select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pallet-form :is(input,textarea,select):disabled,.filter-dialog :is(input,select):disabled{opacity:.6;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.pallet-form :is(input,textarea,select),.filter-dialog :is(input,select),.status-panel select,.settings-row select{transition:none}}

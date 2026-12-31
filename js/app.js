@@ -2,7 +2,8 @@ import {current,routes} from './core/router.js'
 import {dictionaries,locales,formatting} from './core/i18n.js'
 import {themes,preference,save,failed} from './core/theme.js'
 import {openStorage} from './core/storage.js'
-import {icon,link,choices,initQuantitySteppers} from './components/ui.js'
+import {icon,link,choices,initQuantitySteppers,initFormTextareas} from './components/ui.js'
+import {initFields,initShowcaseControls,syncComponentValue} from './components/fields.js'
 import {dashboard} from './views/dashboard.js'
 import {empty,settings} from './views/other.js'
 import {palletView,initPalletEvents,hasUnsaved,clearUnsaved} from './views/pallets.js'
@@ -11,15 +12,17 @@ import {startUpdates} from './core/updates.js'
 import {inventoryView,initInventoryEvents,inventoryUnsaved,clearInventoryUnsaved} from './views/inventory.js'
 import {financeView,initFinanceEvents,financeUnsaved,clearFinanceUnsaved} from './views/finance.js'
 
+initFields()
 initQuantitySteppers()
+initFormTextareas()
 const app=document.querySelector('#app')
 const dialog=document.querySelector('dialog')
 const copy=await dictionaries()
 let manualUpdateCheck=async()=> 'failed'
-let lang=preference('language',locales,'de')
+let lang=preference('language',locales,'fa')
 let theme=preference('theme',themes,'system')
 let storageError=false
-let state, storage, backupPreview, installPrompt
+let state, storage, backupPreview, installPrompt, disposeControls=()=>{}
 let pallets=[],products=[],sales=[],expenses=[]
 async function refreshPallets(){if(storage){pallets=await storage.all('pallets');products=await storage.all('products');sales=await storage.all('sales');expenses=await storage.all('expenses');if(hasUnsaved()||inventoryUnsaved()||financeUnsaved()){state.pallets=pallets;state.products=products;state.sales=sales;state.expenses=expenses;return}render()}}
 initPalletEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
@@ -27,9 +30,10 @@ initInventoryEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPa
 initFinanceEvents({getStorage:()=>storage,getState:()=>state,refresh:refreshPallets})
 const brand=`<div class="brand" dir="ltr"><img width="34" height="34" src="assets/branding/mark.svg" alt="">ElektroNord</div>`
 function render(){
+  disposeControls()
   const page=current(),t=copy[lang],fmt=formatting(locales[lang])
   const formPage=(page==='pallets' && (location.hash==='#pallets/new'||/\/edit$/.test(location.hash)))||(page==='inventory'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))||(page==='sales'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))||(page==='expenses'&&(location.hash.includes('/new')||/\/edit$/.test(location.hash)))
-  state={page,t,fmt,lang,theme,pallets,products,sales,expenses}
+  state={page,t,fmt,lang,theme,pallets,products,sales,expenses,backupReminder:pref('backupReminder','7')}
   const root=document.documentElement
   root.lang=locales[lang]
   root.dir=lang==='fa'?'rtl':'ltr'
@@ -44,6 +48,7 @@ function render(){
   ${!navigator.onLine?`<p role="status">${t.offline}</p>`:''}
   ${storageError||failed?`<p role="alert">${t.error}</p>`:''}
   ${page==='pallets'?palletView(state,pallets,location.hash):page==='inventory'?inventoryView(state,products,pallets,location.hash):['sales','expenses'].includes(page)?financeView(state,sales,expenses,products,pallets,location.hash,storage):(page==='dashboard'?dashboard:page==='settings'?settings:empty)({...state,sales,expenses})}</main>`
+  disposeControls=initShowcaseControls(app)
   if(page==='settings') refreshSettings()
 }
 function show(key){
@@ -91,7 +96,7 @@ function setPref(key,value){try{localStorage.setItem('en.'+key,value)}catch{}}
 async function refreshSettings(){
   const el=id=>document.getElementById(id), t=state.t
   if(!el('reminder'))return
-  el('reminder').value=pref('backupReminder','7')
+  el('reminder').value=pref('backupReminder','7');syncComponentValue(el('reminder'))
   const last=pref('lastBackup',''), date=new Date(last)
   if(last && Number.isFinite(date.getTime())){
     const days=Math.max(0,Math.floor((Date.now()-date.getTime())/86400000))
@@ -112,7 +117,7 @@ async function refreshSettings(){
   }catch{}}
   try{const estimate=await navigator.storage?.estimate();if(estimate && el('storage-usage'))el('storage-usage').textContent=new Intl.NumberFormat(locales[lang],{maximumFractionDigits:2}).format(estimate.usage/1048576)+' MiB'}catch{}
 }
-function message(value){const el=document.getElementById('backup-message');if(el)el.textContent=value}
+function message(value,target='backup-message'){const el=document.getElementById(target);if(el)el.textContent=value}
 function jsonSafe(value){
   if(value===null || ['string','boolean'].includes(typeof value))return true
   if(typeof value==='number')return Number.isFinite(value)
@@ -121,7 +126,7 @@ function jsonSafe(value){
 }
 async function handleAction(action){
   const t=state.t
-  if(action==='check-updates'){const status=await manualUpdateCheck();message(t[status==='available'?'updateAvailable':status==='none'?'updateNone':status==='busy'?'updateBusy':'updateFailed']);return}
+  if(action==='check-updates'){const status=await manualUpdateCheck();message(t[status==='available'?'updateAvailable':status==='none'?'updateNone':status==='busy'?'updateBusy':'updateFailed'],'update-message');return}
   try{return await critical(async()=>{
     if(action==='install'){await installPrompt?.prompt();installPrompt=null;refreshSettings();return}
     if(action==='persist'){message(await navigator.storage?.persist?.()?t.persistYes:t.persistNo);return}
@@ -135,7 +140,7 @@ async function handleAction(action){
       const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)
       setPref('lastBackup',now.toISOString());message(t.exported);refreshSettings()
     }
-    if(action==='restore' && backupPreview && confirm(t.confirm)){await storage.restore(backupPreview);backupPreview=null;lang=preference('language',locales,'de');theme=preference('theme',themes,'system');await refreshPallets();message(state.t.restored);refreshSettings()}
+    if(action==='restore' && backupPreview && confirm(t.confirm)){await storage.restore(backupPreview);backupPreview=null;lang=preference('language',locales,'fa');theme=preference('theme',themes,'system');await refreshPallets();message(state.t.restored);refreshSettings()}
   })}catch(error){message(error.message==='preference-recovery-failed'?t.preferenceRecoveryError:t.backupError)}
 }
 document.addEventListener('change',async event=>{

@@ -25,3 +25,32 @@ Date range inputs in collection filters reuse the same 44px field height, border
 Mobile navigation uses one floating surface with five fully labeled destinations with selection shown by brand-blue icon and label. Settings opens from the mobile header. Desktop keeps the full labeled rail. Four-metric summaries use a 2×2 grid until the desktop breakpoint, then four columns. Expenses combine manually entered records with read-only pallet purchase, transport and additional-cost rows; opening a pallet cost links back to its source pallet editor. Archived pallet costs remain visible. Date and pallet filters scope all four summary values. Summary separates purchase, transport and other expenses while total includes each source once.
 
 - New operational modules must reuse approved Paletten/Lager shared collection, detail and form layouts and `collectionEmpty` for empty, filtered and archived states. Verify rendered mobile and desktop layouts in both languages.
+
+Settings use `.settings-grouped`, `.settings-card` and compact `.settings-row` patterns. Keep warnings accessible, preserve backup previews and confirmation, and use existing tiles and tokens in both directions.
+
+
+## Form controls · Phase 4.3 work in progress
+
+Use the existing shared `quantityStepper` and `compressPhoto` helpers. Shared fields, selectors and Gregorian calendar apply across business forms and filters. Native backing controls retain form validation and stable stored values. Photo controls remain unchanged; the local showcase remains the component reference.
+
+
+### Core input preview (4.3.1)
+
+Open `http://127.0.0.1:8097/components.html` for the isolated localhost-only preview. `field()` in `js/components/fields.js` renders escaped, uniquely identified text, textarea, numeric, currency, search, barcode and SKU controls, including label, required, helper, error and disabled states. `initFields()` enables textarea growth, EUR formatting on blur via the established integer-cent parser, and search clearing with focus return. Use `quantityStepper()` and `initQuantitySteppers()` from `ui.js` for quantity. Shared styles live in `css/fields.css` and `css/selection.css`; the preview also uses `css/components.css`. Numeric controls use text inputs with mobile input modes so Persian digits and identifier zeros remain intact. Supply localized copy and stable unique IDs. Currency values remain strings while editing and must be parsed with `parseCents` when saving.
+
+
+### Selectors, calendar and choices (4.3.2–4.3.3)
+
+`fields.js` exports `dropdown`, `entityPicker`, `calendarPicker`, `visualOptions`, `segmentedControl` and `initShowcaseControls`. The local preview now includes keyboard-dismissible dropdowns, a searchable responsive entity picker, Gregorian calendar with ISO date entry, radio-style cards and segmented controls. Picker rows filter in place; examples stay isolated from business storage. All visible copy comes from German/Persian showcase locale dictionaries. Desktop uses popovers; mobile entity picker uses a bottom sheet. `http://127.0.0.1:8097/components.html` remains local-only.
+
+### Shared component acceptance
+
+Reuse shared components and existing ElektroNord SVG icons; Unicode glyphs must not substitute interface icons. Keep stored values (including ISO dates) separate from localized presentation. Apply consistent heights, spacing, radii, icon geometry and hover, pressed, focus, selected and disabled states. Inspect actual rendered closed and expanded states on mobile and desktop, in German and Persian and both themes. Functional tests alone do not establish visual acceptance.
+
+Selection popovers use shared spacing and focus tokens. Keep option icons and checkmarks aligned, show one optional-clear mechanism, and reuse the shared search control. Reposition anchored panels on scroll and resize; keep panels inside the viewport and internally scrollable. Verify long labels, empty results and disabled options at 320, 390, 768 and 1440 pixels in both languages and themes.
+
+### Phase 4.3.4 · Application integration
+
+The pallet editor's plain text and notes fields use `field()` and the shared `css/fields.css`; their existing names and values remain form controls. `initFields()` and `initShowcaseControls()` return cleanup callbacks. Business forms and filters use shared fields, selection controls and calendars. Named native controls serialize stable values; `setComponentValue()` dispatches input and change, and view cleanup disposes listeners and closes overlays. File inputs remain native for photos, receipts and backups.
+
+Phase 4.3.4 integration uses searchable entity pickers for pallet and product relationships, shared currency and quantity fields for financial inputs, and shared search and filter controls. Existing settings choices remain shared `choices()` controls. Review representative forms in both locales and themes before release.

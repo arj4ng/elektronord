@@ -31,3 +31,10 @@ export async function compressPhoto(file){
 export function collectionEmpty({iconName,title,description='',href='',action='',resetAttribute=''}){
  return `<div class="pallet-empty">${icon(iconName)}<h3>${title}</h3>${description?`<p>${description}</p>`:''}${href?`<a class="primary" href="${href}">${icon('plus')}${action}</a>`:resetAttribute?`<button type="button" ${resetAttribute}>${action}</button>`:''}</div>`
 }
+
+// Resize notes as content changes, without touching saved values or user input.
+export function initFormTextareas(){
+ const resize=field=>{if(!field.matches('.pallet-form textarea'))return;field.style.height='auto';field.style.height=`${field.scrollHeight}px`}
+ document.addEventListener('input',e=>{if(e.target instanceof HTMLTextAreaElement)resize(e.target)})
+ document.addEventListener('focusin',e=>{if(e.target instanceof HTMLTextAreaElement)resize(e.target)})
+}

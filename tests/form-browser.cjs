@@ -11,7 +11,7 @@ const assert=require('node:assert/strict')
    if(width<960){assert.equal(await page.locator('aside').isVisible(),false);assert.equal(await page.locator('main>header').isVisible(),false)}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
    await page.locator('.form-extra summary').click()
-   for(const control of await page.locator('#pallet-form input:not([type=hidden]):not([hidden]),#pallet-form select,#pallet-form textarea,#pallet-form button[type=submit]').all()){
+   for(const control of await page.locator('#pallet-form input:not([type=hidden]):not([hidden]),#pallet-form select:not([data-component-value]),#pallet-form .select-trigger,#pallet-form textarea,#pallet-form button[type=submit]').all()){
     await control.scrollIntoViewIfNeeded();assert(await control.isVisible())
     assert(await control.evaluate(e=>{const r=e.getBoundingClientRect(),at=document.elementFromPoint(Math.max(0,Math.min(innerWidth-1,r.left+r.width/2)),Math.max(0,Math.min(innerHeight-1,r.top+r.height/2)));return at===e||e.contains(at)}),'Form control obscured')
    }

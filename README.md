@@ -60,3 +60,7 @@ Manually recorded expenses remain separate records and may link to a pallet, sal
 Backup format v4 includes sales, expenses and receipt images. Restore accepts supported v1, v2 and v3 backups as well as v4 and replaces all IndexedDB stores in one transaction. v1–v3 restores start with empty sales and expense stores. Validation checks financial record shapes, monetary values, references and sold-quantity consistency before restore. Browser storage eviction can still remove all local data; keep regular external backups.
 
 Verification: six core tests and the Chrome browser regression suites are documented in AGENTS.md. Actual iOS/WebKit and physical-device behavior remain unverified. Phase 4 verification details and screenshots are listed in ROADMAP.md.
+
+New installations start in Persian (RTL). A saved German or Persian preference takes precedence and travels with supported backups. Application and shell cache version: 0.4.18.
+
+Settings group personalization, local data and backup, and app information. Privacy and storage guidance remains available in the expandable information section.

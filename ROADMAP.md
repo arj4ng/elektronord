@@ -68,3 +68,47 @@ Corrective pass: owner rejected visual acceptance. Shared collection empty state
 Owner correction: replace mobile Instrument Dock with five-destination floating navigation and header settings; balance four-metric summaries. Phase 4.1 remains pending owner visual acceptance.
 
 Navigation refinement: five equal mobile columns, 56px floating surface and color-only selection. Phase 4.1 remains pending owner visual acceptance.
+
+Language default changed to Persian for new installations; saved preferences and backup restore remain supported. Application and shell cache version: 0.4.14. Phase 4.1 remains pending owner visual acceptance.
+
+Settings visual refinement groups personalization, data and backup, and application controls. Existing storage, restore and update behavior remains; Phase 4.1 owner acceptance is still pending.
+
+
+## Remote Workspace
+
+Phase 4.2 is postponed until further notice. Prototype modules, PeerJS asset, and isolated regression test are preserved in Git stash `wip: Phase 4.2 remote workspace experiment` for future continuation. The stash note records the interrupted mixed-file integration scope. No Phase 5 work started.
+
+
+## 4.3 · Unified form components — started, incomplete
+
+Audit found shared quantity and image-compression helpers but duplicated selection, photo and dialog implementations. Initial shared textarea resizing and form-control states added. Full component library, integration, showcase and visual verification remain outstanding. Not release ready.
+
+
+### 4.3.1 · Showcase and core inputs — implemented, owner visual approval pending
+
+Local-only `components.html` isolates examples from business storage. Shared field renderer covers text, textarea, numeric, EUR, search, barcode and SKU; quantity uses the existing stepper. The showcase supports German/Persian and light/dark. Chrome component interaction and responsive checks cover 320, 390 and 1440 px; screenshots are outside the repository. No existing business forms were migrated. Service worker uses shell v0.4.18. Core tests, focused component and form browser tests pass. Isolated update regressions pass in localhost and production-cache modes. Startup timeout traced to opening a second tab before the first could register its worker; test now opens it after initial control. A parallel run also missed a transient update toast; isolated reruns passed. Owner approval is required before subsequent stages.
+
+### 4.3.2 · Selectors and calendar — implemented, owner visual approval pending
+
+Showcase now includes a styled dropdown with optional clear, searchable entity picker, and Gregorian calendar with ISO values, month navigation, today and clear actions. Focused Chrome checks cover dismissal, search filtering, date selection and clearing, RTL, and responsive widths. No business form integration or storage changes. Screenshots: `/tmp/elektronord-43-selectors-desktop-fa.png`, `/tmp/elektronord-43-picker-mobile-fa.png`, `/tmp/elektronord-43-calendar-mobile-fa.png`.
+
+### 4.3.3 · Photos, choices and dialogs — choices implemented; photos/dialogs pending
+
+Showcase includes reusable single-choice cards and segmented controls with compact/grid examples. Photo selection and dialog patterns remain planned.
+
+### 4.3.4 · Application integration — earlier plan
+
+Integrate approved components across modules; verify workflows, storage, backup, updates and visual states. Requires separate authorization.
+
+Phase 4.3 component review: shared selection controls and calendar received visual corrections. Owner visual acceptance remains pending; no business-form integration or later phase is authorized by this review.
+
+Phase 4.3 selection refinement: shared search, spacing, focus and anchored positioning updated. Expanded-state regression covers four widths, both locales and themes. Owner visual acceptance remains pending.
+
+### Phase 4.3.4 · Earlier partial integration
+
+Pallet text and notes fields now reuse the shared field renderer and stylesheet. Shared component initialization exposes cleanup. Pallet status and date controls now use the shared form contract; entity picker is covered by an isolated contract test. At that point inventory, finance, settings and filters still used existing controls. The following update supersedes that snapshot.
+
+
+### Phase 4.3.4 · Global component integration in working tree
+
+Pallet, inventory, sales, expense, settings reminder, search and filter controls use shared fields and selectors. Photo, receipt and backup file inputs remain native. Existing settings choices reuse `choices()`. Isolated Chrome checks cover integrated inventory editing, multi-product sale editing and cancellation, expense editing, filter apply/reset, stock safety and backup compatibility. Owner acceptance, physical devices and other browsers remain pending.
